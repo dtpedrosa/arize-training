@@ -128,6 +128,22 @@ def stop_all(*_):
         stop(did)
 
 
+def _local(host):
+    h = (host or "")
+    h = h.split("]")[0] + "]" if h.startswith("[") else h.split(":")[0]
+    return h.lower() in ("localhost", "127.0.0.1", "[::1]") or h.lower().endswith(".localhost")
+
+
+def request_allowed(headers):
+    """Block cross-site POSTs and DNS rebinding: only localhost-style Host and Origin are accepted."""
+    if not _local(headers.get("Host")):
+        return False
+    origin = headers.get("Origin")
+    if origin and origin != "null":
+        return _local(origin.split("://", 1)[-1].split("/")[0])
+    return origin is None
+
+
 class H(BaseHTTPRequestHandler):
     def _send(self, code, payload, ctype="application/json"):
         data = payload if isinstance(payload, bytes) else json.dumps(payload).encode()
@@ -177,6 +193,8 @@ class H(BaseHTTPRequestHandler):
         self._send(404, {"error": "not found"})
 
     def do_POST(self):
+        if not request_allowed(self.headers):
+            return self._send(403, {"error": "forbidden"})
         d = self._app_for_host()
         if d:
             return self._proxy(d)

@@ -97,3 +97,14 @@ A good first prompt: "Read AGENTS.md, run make setup, then start the hub and con
 - **A port is busy:** `make doctor` lists what is using 8000-8007 and 8090.
 - **`name.localhost` does not open (Safari):** use the direct `http://localhost:<port>` address.
 - **Currency selector, resizable chat, mobile preview:** these are built into every app; see the hub page.
+
+## Security and disclaimers
+
+- Everything is fictional: the companies, people, products (including the pharma drug), policies and numbers.
+  Any resemblance to real organisations or medicines is coincidental. Nothing here is medical, legal or financial advice.
+- The servers bind to `127.0.0.1` only and reject cross-site and non-localhost requests. They have no login, so do not
+  expose them to a network or the internet.
+- Credentials live only in `.env`, which is git-ignored. Dry run (the default) sends nothing anywhere. Live mode sends
+  synthetic traces to your own Arize space.
+- Dynatrace and Arize names and logos are trademarks of their owners and are used here only to label the demo.
+- The page loads fonts from Google Fonts. Remove the `<link>` tags if you need a fully offline setup.

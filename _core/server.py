@@ -17,7 +17,7 @@ import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-from . import currency, engine
+from . import currency, engine, guard
 
 CORE_WEB = Path(__file__).parent / "web"
 MIME = {".js": "application/javascript; charset=utf-8", ".css": "text/css; charset=utf-8"}
@@ -116,6 +116,8 @@ def serve(spec, vdir):
             self._send(404, {"error": "not found"})
 
         def do_POST(self):
+            if not guard.request_allowed(self.headers):
+                return self._send(403, {"error": "forbidden"})
             try:
                 body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
                 if self.path == "/api/chat":

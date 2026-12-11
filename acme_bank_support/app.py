@@ -28,7 +28,7 @@ from pathlib import Path
 import generator as g
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from _core import currency  # shared display-currency helper (USD source text)
+from _core import currency, guard  # shared display-currency helper (USD source text)
 
 HERE = Path(__file__).parent
 WEB = HERE / "web"
@@ -124,6 +124,8 @@ class Handler(BaseHTTPRequestHandler):
         self._send(404, {"error": "not found"})
 
     def do_POST(self):
+        if not guard.request_allowed(self.headers):
+            return self._send(403, {"error": "forbidden"})
         try:
             body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
             if self.path == "/api/chat":
