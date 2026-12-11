@@ -1,0 +1,30 @@
+# Credentials: never commit
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Generated at run time
+runs/
+*/trace_ground_truth.csv
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local tooling and third-party material (not part of the demo suite)
+.claude/
+.impeccable/
+arize-synthetic-demo/
+acme_bank_support/design_options/
+
+# Design mockups (not part of the app)
+hub/web/mockup-*.html

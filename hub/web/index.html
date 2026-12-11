@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick a demo!</title>
+<script>try{var q=new URLSearchParams(location.search).get('theme');var t=q||localStorage.getItem('hub-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5f9;--nav:#f1f2f6;--card:#fff;--card2:#fff;--line:#e3e5ee;--ink:#2f2f45;--dim:#5d6078;--blue:#1966ff;--blue-h:#0f52d6;--blue-t:#0f3bb3;--blue-bg:#e8f0ff;--sel:#e1e7fb;--green:#1f8a4c;--green-bg:#e3f5ea;--amber:#8a5200;--amber-bg:#fff1d6;--red:#c4233b;--red-bg:#fde7ea;--grey-bg:#eceef4;--hover:#e6e8f0;--shadow:rgba(47,47,69,.1);
+--sans:"Hanken Grotesk",system-ui,sans-serif;color-scheme:light}
+html[data-theme=dark]{--bg:#14151f;--nav:#191a27;--card:#1d1e2d;--card2:#232436;--line:#2f3147;--ink:#e9eaf5;--dim:#a6a9c4;--blue:#3b7bff;--blue-h:#5c92ff;--blue-t:#9db9ff;--blue-bg:#1f2c52;--sel:#242b4a;--green:#4cc98a;--green-bg:#17372a;--amber:#f2b64d;--amber-bg:#3a2d12;--red:#ff7284;--red-bg:#40202a;--grey-bg:#2a2c40;--hover:#262840;--shadow:rgba(0,0,0,.4);color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);font-size:15px;color:var(--ink);background:var(--bg);display:grid;grid-template-columns:260px 1fr;min-height:100vh;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+aside{background:var(--nav);border-right:1px solid var(--line);padding:12px 10px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;gap:2px;overflow-y:auto}
+.brand{display:flex;gap:12px;align-items:center;padding:8px 10px 14px;font-weight:600;font-size:16px}
+.brand img{width:28px;height:28px;display:block}
+.nl{padding:10px 10px 6px;font-size:13px;font-weight:600;color:var(--dim)}
+.ni{display:flex;align-items:center;gap:12px;min-height:40px;padding:0 10px;border-radius:8px;border:0;background:none;width:100%;text-align:left;font-weight:500;color:var(--ink)}
+.ni:hover{background:var(--hover)}
+.ni .ico{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.ni .dot{margin-left:auto;width:8px;height:8px;border-radius:50%;background:var(--grey-bg);flex:none;box-shadow:inset 0 0 0 1px var(--line)}
+.ni .dot.running{background:var(--green);box-shadow:none}.ni .dot.starting{background:#e0922b;box-shadow:none}.ni .dot.failed{background:var(--red);box-shadow:none}
+.sp{flex:1}
+.fnote{padding:12px 10px;font-size:13px;color:var(--dim);line-height:1.4;border-top:1px solid var(--line)}
+.main{min-width:0}
+.top{height:56px;display:flex;align-items:center;gap:12px;padding:0 28px;font-weight:600;font-size:16px}
+.top svg{width:22px;height:22px;stroke:var(--ink);fill:none;stroke-width:1.7}
+.content{padding:0 28px 48px;display:flex;flex-direction:column;gap:12px;max-width:1280px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#c9d6ff 30%,#e1cdf4 70%,transparent);opacity:.8}
+.card.head{background:linear-gradient(120deg,#1b1b2f 0%,#2a1d4d 55%,#3a1d63 100%);border:0;color:#fff;padding:28px;display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.card.head::before{background:linear-gradient(90deg,#73be28,#1496ff,#ff008c);opacity:1}
+.ban{display:flex;flex-direction:column;gap:18px;flex:1;min-width:300px}
+.logos{display:flex;align-items:center;gap:20px}
+.logos .x{color:#b9b6d6;font-size:22px;font-weight:300}
+.logos .dt{display:flex;align-items:center;gap:10px}.logos .dt b{font-size:22px;font-weight:600}
+.logos img{display:block}
+h1{font-size:34px;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.ctl{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:flex;border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:3px;background:rgba(255,255,255,.1);gap:2px}
+.seg button{min-height:36px;padding:0 16px;border:0;border-radius:6px;background:none;font-weight:600;color:#d9d7ee}
+.seg button[aria-pressed=true]{background:#fff;color:#2f2f45}
+.seg button.live[aria-pressed=true]{background:var(--blue);color:#fff}
+.pill{min-height:42px;padding:0 14px;border:1px solid rgba(255,255,255,.25);border-radius:8px;background:rgba(255,255,255,.1);color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.pill:hover{background:rgba(255,255,255,.18)}
+.pill svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.7}
+.tips{padding:20px 22px}
+.tips h2{font-size:18px;font-weight:600;margin-bottom:6px}
+.tips p{color:var(--dim);max-width:80ch;line-height:1.5}
+.note{margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--grey-bg);color:var(--ink);font-size:14px;line-height:1.4}
+.note.live{background:var(--amber-bg);color:var(--amber)}
+.note b{font-weight:700}
+.sec{padding:18px 22px 22px}
+.sec h2{font-size:18px;font-weight:600;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.app{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--card2);scroll-margin-top:16px}
+.app:hover{border-color:var(--blue);box-shadow:0 2px 10px var(--shadow)}
+.app .r{display:flex;gap:12px;align-items:center}
+.tile{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-weight:700;font-size:22px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),0 2px 6px var(--shadow)}
+.app h3{font-size:16px;font-weight:600;line-height:1.2}
+.app .s{font-size:13px;color:var(--dim)}
+.app p{font-size:14px;color:var(--dim);line-height:1.45}
+.app p b{color:var(--ink);font-weight:600}
+.app .f{display:flex;align-items:center;gap:8px;margin-top:auto;flex-wrap:wrap;padding-top:4px}
+.chip{min-height:24px;padding:2px 9px;border-radius:12px;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;gap:6px;background:var(--grey-bg);color:var(--dim)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+.chip.run{background:var(--green-bg);color:var(--green)}.chip.live{background:var(--blue-bg);color:var(--blue-t)}
+.chip.starting{background:var(--amber-bg);color:var(--amber)}.chip.failed{background:var(--red-bg);color:var(--red)}
+.detail{flex-basis:100%;font-size:13px;color:var(--dim);overflow-wrap:anywhere}
+.detail.warn{color:var(--amber);font-weight:500}
+.act{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.btn{min-height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--card2);font-weight:600;white-space:nowrap}
+.btn:hover:not(:disabled){border-color:var(--blue)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff}.btn.pri:hover:not(:disabled){background:var(--blue-h)}
+.btn:disabled{opacity:.55;cursor:wait}
+.theme .t-sun,html[data-theme=dark] .theme .t-moon{display:none}html[data-theme=dark] .theme .t-sun{display:block}
+@media (max-width:860px){body{grid-template-columns:1fr}aside{display:none}.top{padding:0 16px}.content{padding:0 16px 40px}.card.head{padding:20px}.btn,.seg button{min-height:44px}.pill{min-height:44px}h1{font-size:28px}}
+
+/* architecture + value sections */
+:root{--d-0f3bb3:#0f3bb3;--d-14663a:#14663a;--d-2f2f45:#2f2f45;--d-4b1d78:#4b1d78;--d-5d6078:#5d6078;--d-7a6a90:#7a6a90;--d-8a5200:#8a5200;--d-c4007a:#c4007a;--d-d9c4ee:#d9c4ee;--d-e3e5ee:#e3e5ee;--d-e3f5ea:#e3f5ea;--d-e8f0ff:#e8f0ff;--d-eceef4:#eceef4;--d-f0e6fa:#f0e6fa;--d-f3b6d9:#f3b6d9;--d-ffe6f4:#ffe6f4;--d-fff1d6:#fff1d6;--d-ffffff:#ffffff;--pink:#c4007a;--pink-bg:#ffe6f4}
+html[data-theme=dark]{--d-0f3bb3:#9db9ff;--d-14663a:#4cc98a;--d-2f2f45:#e9eaf5;--d-4b1d78:#d9bff5;--d-5d6078:#a6a9c4;--d-7a6a90:#a79bc0;--d-8a5200:#f2b64d;--d-c4007a:#ff6fbd;--d-d9c4ee:#4a3a6e;--d-e3e5ee:#2f3147;--d-e3f5ea:#17372a;--d-e8f0ff:#1f2c52;--d-eceef4:#2a2c40;--d-f0e6fa:#2c2146;--d-f3b6d9:#7a3a62;--d-ffe6f4:#43203a;--d-fff1d6:#3a2d12;--d-ffffff:#1d1e2d;--pink:#ff6fbd;--pink-bg:#43203a}
+.arch{padding:24px 26px 28px;margin-bottom:12px;scroll-margin-top:16px}
+.arch h2{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.arch .sub{color:var(--dim);margin:6px 0 20px;max-width:90ch;line-height:1.5}
+.diawrap,.tw{overflow-x:auto}.dia{width:100%;min-width:760px;height:auto;display:block}.dia text{font-family:var(--sans);fill:var(--ink)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:var(--dim)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px;box-shadow:inset 0 0 0 1px var(--line)}
+.arch table{width:100%;border-collapse:collapse;min-width:680px}
+.arch th{text-align:left;font-size:13px;color:var(--dim);font-weight:600;padding:8px 12px;border-bottom:1px solid var(--line)}
+.arch td{padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.45}
+.arch tr:last-child td{border-bottom:0}
+.arch td:first-child{font-weight:600;white-space:nowrap}
+.arch td small{display:block;font-weight:400;margin-top:4px}
+.arch code{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.kind{font-size:12px;font-weight:600;padding:2px 8px;border-radius:10px;background:var(--grey-bg);color:var(--dim);white-space:nowrap}
+.kind.a{background:var(--pink-bg);color:var(--pink)}
+.loop{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:s}
+.step{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card2)}
+.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-weight:700;font-size:13px;margin-bottom:10px}
+.step h3{font-size:15px;margin-bottom:4px}.step p{font-size:13.5px;color:var(--dim);line-height:1.45}
+.step .ar{font-weight:600;color:var(--pink);font-size:12.5px;margin-top:8px;display:block}
+.vp{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.vp div{border-radius:12px;padding:18px;background:var(--bg);border:1px solid var(--line)}
+.vp b{display:block;font-size:30px;letter-spacing:-.02em;margin-bottom:4px}
+.vp span{color:var(--dim);font-size:14px;line-height:1.45;display:block}
+.fine{margin:18px 0 0;font-size:13px;color:var(--dim)}
+a.ni{text-decoration:none}
+@media(max-width:1000px){.loop,.vp{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.app{transition:border-color .12s,box-shadow .12s}}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzMiIGhlaWdodD0iNzMiIHZpZXdCb3g9IjAgMCA3MyA3MyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTI0LjczNiA2LjM5MjI5QzIzLjgzIDExLjE3MzkgMjIuNzIyNyAxOC4yNzA4IDIyLjExODcgMjUuNDY4NEMyMS4wNjE3IDM4LjE1MjMgMjEuNzE2IDQ2LjY1ODUgMjEuNzE2IDQ2LjY1ODVMMy44NDc4NyA2My42MjA3QzMuODQ3ODcgNjMuNjIwNyAyLjQ4ODg4IDU0LjEwNzggMS43ODQyMiA0My4zODY5QzEuMzgxNTYgMzYuNzQzIDEuMjMwNTYgMzAuOTA0NCAxLjIzMDU2IDI3LjM4MTFDMS4yMzA1NiAyNy4xNzk3IDEuMzMxMjMgMjYuOTc4NCAxLjMzMTIzIDI2Ljc3NzFDMS4zMzEyMyAyNi41MjU0IDEuNjMzMjIgMjQuMTU5OCAzLjk0ODUzIDIxLjk0NTFDNi40NjUxNyAxOS41MjkxIDI1LjAzOCA0Ljk4Mjk3IDI0LjczNiA2LjM5MjI5WiIgZmlsbD0iIzE0OTZGRiIvPgo8cGF0aCBkPSJNMjQuNzM2IDYuMzkyMjZDMjMuODMgMTEuMTczOSAyMi43MjI3IDE4LjI3MDggMjIuMTE4NyAyNS40Njg0QzIyLjExODcgMjUuNDY4NCAyLjMzNzg4IDIzLjEwMjggMS4yMzA1NiAyNy44ODQ0QzEuMjMwNTYgMjcuNjMyNyAxLjU4Mjg5IDI0LjcxMzQgMy44OTgyIDIyLjQ5ODhDNi40MTQ4NCAyMC4wODI4IDI1LjAzOCA0Ljk4Mjk0IDI0LjczNiA2LjM5MjI2WiIgZmlsbD0iIzEyODRFQSIvPgo8cGF0aCBkPSJNMS4yMzA1NyAyNi43MjY3QzEuMjMwNTcgMjcuMDc5MSAxLjIzMDU3IDI3LjQzMTQgMS4yMzA1NyAyNy44MzRDMS40MzE5IDI2Ljk3ODQgMS43ODQyMyAyNi4zNzQ0IDIuNDg4ODkgMjUuNDE4MUMzLjk0ODU0IDIzLjU1NTggNi4zMTQxOCAyMy4wNTI0IDcuMjcwNSAyMi45NTE4QzEyLjEwMjUgMjIuMjk3NCAxOS4yNDk3IDIxLjU0MjQgMjYuNDQ3MyAyMS4zNDExQzM5LjE4MTUgMjAuOTM4NSA0Ny41ODcxIDIxLjk5NTQgNDcuNTg3MSAyMS45OTU0TDY1LjQ1NTIgNS4wMzMyOUM2NS40NTUyIDUuMDMzMjkgNTYuMDkzMyAzLjI3MTY0IDQ1LjQyMjggMi4wMTMzMkMzOC40MjY1IDEuMTU3NjYgMzIuMjg1OSAwLjcwNDY3IDI4LjgxMjkgMC41MDMzMzlDMjguNTYxMyAwLjUwMzMzOSAyNi4wOTUgMC4yMDEzNDIgMjMuNzc5NyAyLjQxNTk4QzIxLjI2MyA0LjgzMTk2IDguNDc4NDkgMTYuOTYyMiAzLjM0NDU1IDIxLjg0NDRDMS4wMjkyNCAyNC4wNTkxIDEuMjMwNTcgMjYuNTI1NCAxLjIzMDU3IDI2LjcyNjdaIiBmaWxsPSIjQjREQzAwIi8+CjxwYXRoIGQ9Ik02NC44MDA5IDQ4LjQyMDJDNTkuOTY4OSA0OS4wNzQ1IDUyLjgyMTcgNDkuODc5OCA0NS42MjQxIDUwLjEzMTVDMzIuODg5OSA1MC41MzQxIDI0LjQzNCA0OS40NzcxIDI0LjQzNCA0OS40NzcxTDYuNTY1ODQgNjYuNDg5NkM2LjU2NTg0IDY2LjQ4OTYgMTYuMDI4NCA2OC4zNTE5IDI2LjY5OSA2OS41NTk5QzMzLjI0MjIgNzAuMzE0OSAzOS4wMzA1IDcwLjcxNzYgNDIuNTUzOCA3MC45MTg5QzQyLjgwNTUgNzAuOTE4OSA0My4yMDgxIDcwLjcxNzYgNDMuNDU5OCA3MC43MTc2QzQzLjcxMTQgNzAuNzE3NiA0Ni4xNzc3IDcwLjI2NDYgNDguNDkzMSA2OC4wNDk5QzUxLjAwOTcgNjUuNjM0IDY2LjIxMDIgNDguMjY5MiA2NC44MDA5IDQ4LjQyMDJaIiBmaWxsPSIjNkYyREE4Ii8+CjxwYXRoIGQ9Ik02NC44MDA5IDQ4LjQyMDJDNTkuOTY5IDQ5LjA3NDUgNTIuODIxNyA0OS44Nzk4IDQ1LjYyNDEgNTAuMTMxNUM0NS42MjQxIDUwLjEzMTUgNDYuOTgzMSA3MC4wMTI5IDQyLjIwMTUgNzAuODY4NkM0Mi40NTMxIDcwLjg2ODYgNDUuNzI0OCA3MC43MTc2IDQ4LjA0MDEgNjguNTAzQzUwLjU1NjcgNjYuMDg3IDY2LjIxMDIgNDguMjY5MiA2NC44MDA5IDQ4LjQyMDJaIiBmaWxsPSIjNTkxRjkxIi8+CjxwYXRoIGQ9Ik00My4yNTg0IDcwLjk2OTNDNDIuOTA2MSA3MC45NjkzIDQyLjU1MzggNzAuOTE4OSA0Mi4xNTExIDcwLjkxODlDNDMuMDU3MSA3MC43Njc5IDQzLjY2MTEgNzAuNDY1OSA0NC42MTc0IDY5Ljc2MTNDNDYuNTMwMSA2OC40MDIzIDQ3LjEzNDEgNjYuMDM2NyA0Ny4zMzU0IDY1LjA4MDNDNDguMTkxMSA2MC4yOTg3IDQ5LjM0ODcgNTMuMjAxOCA0OS45MDI0IDQ2LjAwNDJDNTAuOTA5IDMzLjMyMDMgNTAuMzA1IDI0Ljg2NDQgNTAuMzA1IDI0Ljg2NDRMNjguMTczMiA3Ljg1MTk0QzY4LjE3MzIgNy44NTE5NCA2OS40ODE4IDE3LjMxNDUgNzAuMjM2OCAyOC4wMzU0QzcwLjY4OTggMzUuMDMxNyA3MC44NDA4IDQxLjIyMjYgNzAuODkxMSA0NC42NDUyQzcwLjg5MTEgNDQuODk2OSA3MS4wOTI1IDQ3LjM2MzIgNjguNzc3MiA0OS41Nzc4QzY2LjI2MDUgNTEuOTkzOCA1My40NzYgNjQuMTc0MyA0OC4zOTI0IDY5LjA1NjZDNDUuOTc2NCA3MS4yNzEzIDQzLjUxMDEgNzAuOTY5MyA0My4yNTg0IDcwLjk2OTNaIiBmaWxsPSIjNzNCRTI4Ii8+Cjwvc3ZnPgo=" alt="">Demo hub</div>
+  <div class="nl">Demos</div>
+  <div id="side"></div>
+  <div class="nl">On this page</div>
+  <a class="ni" href="#list">Demos</a>
+  <a class="ni" href="#architecture">Architecture</a>
+  <a class="ni" href="#value">Value story</a>
+  <div class="sp"></div>
+  <div class="fnote">Every app answers HTTP 200 on every request. Some answers are quietly wrong.</div>
+</aside>
+<div class="main">
+  <div class="top"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7 9h10M7 13h6"/></svg>Browse all</div>
+  <div class="content">
+    <header class="card head">
+      <div class="ban">
+        <div class="logos"><span class="dt"><img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNzMiIGhlaWdodD0iNzMiIHZpZXdCb3g9IjAgMCA3MyA3MyIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHBhdGggZD0iTTI0LjczNiA2LjM5MjI5QzIzLjgzIDExLjE3MzkgMjIuNzIyNyAxOC4yNzA4IDIyLjExODcgMjUuNDY4NEMyMS4wNjE3IDM4LjE1MjMgMjEuNzE2IDQ2LjY1ODUgMjEuNzE2IDQ2LjY1ODVMMy44NDc4NyA2My42MjA3QzMuODQ3ODcgNjMuNjIwNyAyLjQ4ODg4IDU0LjEwNzggMS43ODQyMiA0My4zODY5QzEuMzgxNTYgMzYuNzQzIDEuMjMwNTYgMzAuOTA0NCAxLjIzMDU2IDI3LjM4MTFDMS4yMzA1NiAyNy4xNzk3IDEuMzMxMjMgMjYuOTc4NCAxLjMzMTIzIDI2Ljc3NzFDMS4zMzEyMyAyNi41MjU0IDEuNjMzMjIgMjQuMTU5OCAzLjk0ODUzIDIxLjk0NTFDNi40NjUxNyAxOS41MjkxIDI1LjAzOCA0Ljk4Mjk3IDI0LjczNiA2LjM5MjI5WiIgZmlsbD0iIzE0OTZGRiIvPgo8cGF0aCBkPSJNMjQuNzM2IDYuMzkyMjZDMjMuODMgMTEuMTczOSAyMi43MjI3IDE4LjI3MDggMjIuMTE4NyAyNS40Njg0QzIyLjExODcgMjUuNDY4NCAyLjMzNzg4IDIzLjEwMjggMS4yMzA1NiAyNy44ODQ0QzEuMjMwNTYgMjcuNjMyNyAxLjU4Mjg5IDI0LjcxMzQgMy44OTgyIDIyLjQ5ODhDNi40MTQ4NCAyMC4wODI4IDI1LjAzOCA0Ljk4Mjk0IDI0LjczNiA2LjM5MjI2WiIgZmlsbD0iIzEyODRFQSIvPgo8cGF0aCBkPSJNMS4yMzA1NyAyNi43MjY3QzEuMjMwNTcgMjcuMDc5MSAxLjIzMDU3IDI3LjQzMTQgMS4yMzA1NyAyNy44MzRDMS40MzE5IDI2Ljk3ODQgMS43ODQyMyAyNi4zNzQ0IDIuNDg4ODkgMjUuNDE4MUMzLjk0ODU0IDIzLjU1NTggNi4zMTQxOCAyMy4wNTI0IDcuMjcwNSAyMi45NTE4QzEyLjEwMjUgMjIuMjk3NCAxOS4yNDk3IDIxLjU0MjQgMjYuNDQ3MyAyMS4zNDExQzM5LjE4MTUgMjAuOTM4NSA0Ny41ODcxIDIxLjk5NTQgNDcuNTg3MSAyMS45OTU0TDY1LjQ1NTIgNS4wMzMyOUM2NS40NTUyIDUuMDMzMjkgNTYuMDkzMyAzLjI3MTY0IDQ1LjQyMjggMi4wMTMzMkMzOC40MjY1IDEuMTU3NjYgMzIuMjg1OSAwLjcwNDY3IDI4LjgxMjkgMC41MDMzMzlDMjguNTYxMyAwLjUwMzMzOSAyNi4wOTUgMC4yMDEzNDIgMjMuNzc5NyAyLjQxNTk4QzIxLjI2MyA0LjgzMTk2IDguNDc4NDkgMTYuOTYyMiAzLjM0NDU1IDIxLjg0NDRDMS4wMjkyNCAyNC4wNTkxIDEuMjMwNTcgMjYuNTI1NCAxLjIzMDU3IDI2LjcyNjdaIiBmaWxsPSIjQjREQzAwIi8+CjxwYXRoIGQ9Ik02NC44MDA5IDQ4LjQyMDJDNTkuOTY4OSA0OS4wNzQ1IDUyLjgyMTcgNDkuODc5OCA0NS42MjQxIDUwLjEzMTVDMzIuODg5OSA1MC41MzQxIDI0LjQzNCA0OS40NzcxIDI0LjQzNCA0OS40NzcxTDYuNTY1ODQgNjYuNDg5NkM2LjU2NTg0IDY2LjQ4OTYgMTYuMDI4NCA2OC4zNTE5IDI2LjY5OSA2OS41NTk5QzMzLjI0MjIgNzAuMzE0OSAzOS4wMzA1IDcwLjcxNzYgNDIuNTUzOCA3MC45MTg5QzQyLjgwNTUgNzAuOTE4OSA0My4yMDgxIDcwLjcxNzYgNDMuNDU5OCA3MC43MTc2QzQzLjcxMTQgNzAuNzE3NiA0Ni4xNzc3IDcwLjI2NDYgNDguNDkzMSA2OC4wNDk5QzUxLjAwOTcgNjUuNjM0IDY2LjIxMDIgNDguMjY5MiA2NC44MDA5IDQ4LjQyMDJaIiBmaWxsPSIjNkYyREE4Ii8+CjxwYXRoIGQ9Ik02NC44MDA5IDQ4LjQyMDJDNTkuOTY5IDQ5LjA3NDUgNTIuODIxNyA0OS44Nzk4IDQ1LjYyNDEgNTAuMTMxNUM0NS42MjQxIDUwLjEzMTUgNDYuOTgzMSA3MC4wMTI5IDQyLjIwMTUgNzAuODY4NkM0Mi40NTMxIDcwLjg2ODYgNDUuNzI0OCA3MC43MTc2IDQ4LjA0MDEgNjguNTAzQzUwLjU1NjcgNjYuMDg3IDY2LjIxMDIgNDguMjY5MiA2NC44MDA5IDQ4LjQyMDJaIiBmaWxsPSIjNTkxRjkxIi8+CjxwYXRoIGQ9Ik00My4yNTg0IDcwLjk2OTNDNDIuOTA2MSA3MC45NjkzIDQyLjU1MzggNzAuOTE4OSA0Mi4xNTExIDcwLjkxODlDNDMuMDU3MSA3MC43Njc5IDQzLjY2MTEgNzAuNDY1OSA0NC42MTc0IDY5Ljc2MTNDNDYuNTMwMSA2OC40MDIzIDQ3LjEzNDEgNjYuMDM2NyA0Ny4zMzU0IDY1LjA4MDNDNDguMTkxMSA2MC4yOTg3IDQ5LjM0ODcgNTMuMjAxOCA0OS45MDI0IDQ2LjAwNDJDNTAuOTA5IDMzLjMyMDMgNTAuMzA1IDI0Ljg2NDQgNTAuMzA1IDI0Ljg2NDRMNjguMTczMiA3Ljg1MTk0QzY4LjE3MzIgNy44NTE5NCA2OS40ODE4IDE3LjMxNDUgNzAuMjM2OCAyOC4wMzU0QzcwLjY4OTggMzUuMDMxNyA3MC44NDA4IDQxLjIyMjYgNzAuODkxMSA0NC42NDUyQzcwLjg5MTEgNDQuODk2OSA3MS4wOTI1IDQ3LjM2MzIgNjguNzc3MiA0OS41Nzc4QzY2LjI2MDUgNTEuOTkzOCA1My40NzYgNjQuMTc0MyA0OC4zOTI0IDY5LjA1NjZDNDUuOTc2NCA3MS4yNzEzIDQzLjUxMDEgNzAuOTY5MyA0My4yNTg0IDcwLjk2OTNaIiBmaWxsPSIjNzNCRTI4Ii8+Cjwvc3ZnPgo=" width="40" height="40" alt="Dynatrace"><b>Dynatrace</b></span><span class="x" aria-hidden="true">×</span><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMTQ3LjQ2NyIgaGVpZ2h0PSIzOC43NjQiIHZpZXdCb3g9IjAgMCAxNDcuNDY3IDM4Ljc2NCI+CiAgPGRlZnM+CiAgICA8Y2xpcFBhdGggaWQ9ImNsaXAtcGF0aCI+CiAgICAgIDxyZWN0IGlkPSLQn9GA0Y/QvNC+0YPQs9C+0LvRjNC90LjQul81MDgiIGRhdGEtbmFtZT0i0J/RgNGP0LzQvtGD0LPQvtC70YzQvdC40LogNTA4IiB3aWR0aD0iMTQ3LjQ2NyIgaGVpZ2h0PSIzOC43NjQiIGZpbGw9Im5vbmUiLz4KICAgIDwvY2xpcFBhdGg+CiAgPC9kZWZzPgogIDxnIGlkPSJBcml6ZV8tX3doaXRlIiBkYXRhLW5hbWU9IkFyaXplIC0gd2hpdGUiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDczLjczNCAxOS4zODIpIj4KICAgIDxnIGlkPSLQodCz0YDRg9C/0L/QuNGA0L7QstCw0YLRjF8zNTciIGRhdGEtbmFtZT0i0KHQs9GA0YPQv9C/0LjRgNC+0LLQsNGC0YwgMzU3IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgtNzMuNzM0IC0xOS4zODIpIiBjbGlwLXBhdGg9InVybCgjY2xpcC1wYXRoKSI+CiAgICAgIDxwYXRoIGlkPSLQmtC+0L3RgtGD0YBfMTk1IiBkYXRhLW5hbWU9ItCa0L7QvdGC0YPRgCAxOTUiIGQ9Ik00NDQuODE4LDQ2LjI1NEg0MjYuNTk0YTIuMDU2LDIuMDU2LDAsMCwwLC4wMjkuNSw2LjM3OCw2LjM3OCwwLDAsMCw1LjE0NCw0LjY0NGMyLjY0NS40NDEsNS4yLDAsNi45MzctMi40NGExLjA4OCwxLjA4OCwwLDAsMSwuNzA1LS40NDFjMS42MTctLjAyOSwzLjItLjAyOSw0LjgyMS0uMDI5LS4yNjUsNC4zNS02LjI5LDguMDU0LTEyLjI4Niw3LjU4NEExMS42MzcsMTEuNjM3LDAsMCwxLDQyMS4zLDQzLjM0NGMuNTg4LTcuNDY2LDUuOTA4LTExLjgxNiwxMy41MjEtMTEuMDUyLDYuNTU1LjY0NywxMC43ODcsNi41MjUsOS45OTQsMTMuOTYybS0xOC4xMzYtNC42NzRoMTIuODQ1Yy0uNjc2LTMuMDI4LTMuMjkyLTQuODc5LTYuNzMxLTQuNzkxcy01LjYxNCwyLjExNi02LjExNCw0Ljc5MSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTI5Ny40MzkgLTIyLjczOSkiIGZpbGw9IiNmZmYiLz4KICAgICAgPHBhdGggaWQ9ItCa0L7QvdGC0YPRgF8xOTYiIGRhdGEtbmFtZT0i0JrQvtC90YLRg9GAIDE5NiIgZD0iTTE3Ljk1MiwxMy44ODhhMi42ODksMi42ODksMCwwLDEsMi40MSwxLjI5M0wzNS4xMTgsMzYuNDMzYTIuOTA4LDIuOTA4LDAsMCwxLS43MDUsNC4xNzRBMy4wMywzLjAzLDAsMCwxLDMwLjE4LDM5LjdMMjAuMDM5LDI1LjA4N2wtLjE3Ni0uMjY1cS0yLjAyOC0yLjg1MS00LS4wMjlMNS42MDcsMzkuNTc4YTMuMDkxLDMuMDkxLDAsMCwxLTIuMjYzLDEuNTI4QTIuOTQ4LDIuOTQ4LDAsMCwxLC40NjMsMzkuNzI1YTIuODIyLDIuODIyLDAsMCwxLC4xMTgtMy4yOTJMNS41MTksMjkuMzJsOS43MjktMTMuOTkxYTIuOTM4LDIuOTM4LDAsMCwxLDIuNy0xLjQ0IiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgwLjAwNyAtOS44MDIpIiBmaWxsPSIjZmYwMDhjIi8+CiAgICAgIDxwYXRoIGlkPSLQmtC+0L3RgtGD0YBfMTk3IiBkYXRhLW5hbWU9ItCa0L7QvdGC0YPRgCAxOTciIGQ9Ik0xODAuNjExLDU1LjU2NWgtNC44NzlWNTMuNjg0bC0uMjk0LjA1OWExMS4yNCwxMS4yNCwwLDAsMS0xMi40LjgyM2MtNC4xNzQtMi4yLTYtNi4wODQtNS45MzctMTAuNzU4LjA1OS01LjI2MSwyLjkzOS05LjYxMiw3LjUtMTEuMDgxLDMuNzkyLTEuMjA1LDcuNS0xLjA4OCwxMC44MTcsMS41bC4zMjMuMTE4VjMyLjQ2Mmg0Ljg3OVpNMTYyLjA2NCw0NC4xYy4wMjkuMjY1LjAyOS43MzUuMDg4LDEuMjA1YTYuNjczLDYuNjczLDAsMCwwLDYuMzIsNi4wODQsNi4zNTYsNi4zNTYsMCwwLDAsNy4wNTQtNC43OTEsMTAuMTQxLDEwLjE0MSwwLDAsMCwuMzUzLTIuMzgxYy4yMDYtNS4yLTMuNjE1LTguNDk1LTguNjEyLTcuNDM3LTMuMDg2LjY0Ny01LjE0NCwzLjQ2OC01LjIsNy4zMTkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xMTAuOTIgLTIyLjU4NSkiIGZpbGw9IiNmZmYiLz4KICAgICAgPHBhdGggaWQ9ItCa0L7QvdGC0YPRgF8xOTgiIGRhdGEtbmFtZT0i0JrQvtC90YLRg9GAIDE5OCIgZD0iTTM1OS4yMSwzOC4xNjhIMzQ3LjE4OFYzMy43SDM2NmMwLDEuMjkzLjAyOSwyLjYxNi0uMDI5LDMuODgsMCwuMjk0LS4yOTQuNTU4LS41LjgyM0wzNTQuMzg5LDUxLjM2NWwtLjYxNy43NjRoMTIuMTY5djQuNjE1SDM0Ni45ODJjMC0xLjMyMy0uMDI5LTIuNjE2LjAyOS0zLjkwOSwwLS4yNjUuMjY1LS41MjkuNDctLjc2NEwzNTguNzQsMzguODE0bC41LS42NzYiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yNDQuOTg3IC0yMy43OTQpIiBmaWxsPSIjZmZmIi8+CiAgICAgIDxwYXRoIGlkPSLQmtC+0L3RgtGD0YBfMTk5IiBkYXRhLW5hbWU9ItCa0L7QvdGC0YPRgCAxOTkiIGQ9Ik0yNjEuMzc5LDU2LjQ2OEgyNTYuNVYzMy4zMzVoNC44Nzl2Mi41QTM5LjQ2MiwzOS40NjIsMCwwLDEsMjY1LjIsMzMuNTdhOS4zNTIsOS4zNTIsMCwwLDEsNC40NjgtLjU1OHY0LjczMmwtLjczNS4wNTlhNy4wMzEsNy4wMzEsMCwwLDAtNy4yOSw1Ljk2NywxNC4yMjcsMTQuMjI3LDAsMCwwLS4yNjUsMi43OTJjLS4wMjksMywwLDYsMCw4Ljk5NFoiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0xODEuMTA2IC0yMy4yODIpIiBmaWxsPSIjZmZmIi8+CiAgICAgIDxyZWN0IGlkPSLQn9GA0Y/QvNC+0YPQs9C+0LvRjNC90LjQul81MDciIGRhdGEtbmFtZT0i0J/RgNGP0LzQvtGD0LPQvtC70YzQvdC40LogNTA3IiB3aWR0aD0iNC44MjEiIGhlaWdodD0iMjMuMTUzIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg5Mi43MzYgOS44NDcpIiBmaWxsPSIjZmZmIi8+CiAgICAgIDxwYXRoIGlkPSLQmtC+0L3RgtGD0YBfMjAwIiBkYXRhLW5hbWU9ItCa0L7QvdGC0YPRgCAyMDAiIGQ9Ik01Mi4xMjgsMTA3LjNhMy41NTcsMy41NTcsMCwwLDEsMy42NDUsMy41MjcsMy42MTUsMy42MTUsMCwxLDEtNy4yLjA1OSwzLjUyNywzLjUyNywwLDAsMSwzLjU1Ny0zLjU4NiIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTM0LjI4NiAtNzUuNzU4KSIgZmlsbD0iI2ZmMDA4YyIvPgogICAgICA8cGF0aCBpZD0i0JrQvtC90YLRg9GAXzIwMSIgZGF0YS1uYW1lPSLQmtC+0L3RgtGD0YAgMjAxIiBkPSJNMzE4Ljc4NCwzLjQwOUEzLjQxNywzLjQxNywwLDEsMSwzMTUuMzc0LDBhMy4zOCwzLjM4LDAsMCwxLDMuNDEsMy40MSIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoLTIyMC4yNTcgMCkiIGZpbGw9IiNmZmYiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=" height="30" alt="Arize"></div>
+        <h1>Pick a demo!</h1>
+      </div>
+      <div class="ctl">
+        <div class="seg" role="group" aria-label="Trace destination">
+          <button type="button" id="m-dry" aria-pressed="true">Dry run</button>
+          <button type="button" id="m-live" class="live" aria-pressed="false">Live to Arize</button>
+        </div>
+        <button type="button" class="pill" id="stopall">Stop all</button>
+        <button type="button" class="pill theme" id="theme" aria-label="Switch colour theme"><svg class="t-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg><svg class="t-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg></button>
+      </div>
+    </header>
+    <section class="card tips">
+      <h2>Here are some tips to help you explore</h2>
+      <p>Eight fictional companies, each with an AI assistant that returns HTTP 200 on every request and quietly gets some answers wrong. Open one, ask a question, then generate traffic and find the failures in Arize.</p>
+      <p class="note" id="note" role="status"></p>
+    </section>
+    <div id="list" aria-label="Demos"></div>
+<section class="card arch" id="architecture" aria-labelledby="arch-h">
+      <h2 id="arch-h">How the demos work</h2>
+      <p class="sub">Every demo is a small Python web app that behaves like a production AI assistant: it answers every request with HTTP 200 and emits a full agent trace. Some answers are quietly wrong. Arize is where you find them.</p>
+      <div class="diawrap"><svg class="dia" viewBox="0 0 1000 560" role="img" aria-label="Architecture: the hub starts demo apps; the browser talks to an app; the app emits OpenInference traces to Arize AX; Arize features feed back into prompt improvements.">
+        <defs>
+          <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--d-5d6078)"/></marker>
+          <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--d-c4007a)"/></marker>
+        </defs>
+        <!-- hub -->
+        <rect x="10" y="10" width="640" height="78" rx="12" style="fill:var(--d-f0e6fa);stroke:var(--d-d9c4ee)"/>
+        <text x="28" y="38" font-size="15" font-weight="700" style="fill:var(--d-4b1d78)">Demo hub  ·  :8090</text>
+        <text x="28" y="60" font-size="13" style="fill:var(--d-5d6078)">Starts and stops the eight apps · routes wren.localhost etc. · Dry run or Live to Arize</text>
+        <text x="28" y="78" font-size="12" style="fill:var(--d-7a6a90)">Python stdlib server, reverse proxy by hostname</text>
+        <!-- browser -->
+        <rect x="10" y="130" width="230" height="330" rx="12" stroke-width="1.5" style="fill:var(--d-ffffff);stroke:var(--d-e3e5ee)"/>
+        <text x="28" y="158" font-size="15" font-weight="700">Presenter's browser</text>
+        <rect x="26" y="176" width="198" height="62" rx="8" style="fill:var(--d-e8f0ff)"/><text x="40" y="200" font-size="13.5" font-weight="600" style="fill:var(--d-0f3bb3)">Branded app UI</text><text x="40" y="220" font-size="12.5" style="fill:var(--d-5d6078)">Eight industries, mobile view</text>
+        <rect x="26" y="250" width="198" height="62" rx="8" style="fill:var(--d-e8f0ff)"/><text x="40" y="274" font-size="13.5" font-weight="600" style="fill:var(--d-0f3bb3)">Assistant chat</text><text x="40" y="294" font-size="12.5" style="fill:var(--d-5d6078)">Pop-out, resizable, currency</text>
+        <rect x="26" y="324" width="198" height="62" rx="8" style="fill:var(--d-e8f0ff)"/><text x="40" y="348" font-size="13.5" font-weight="600" style="fill:var(--d-0f3bb3)">Presenter tools</text><text x="40" y="368" font-size="12.5" style="fill:var(--d-5d6078)">Traffic simulator, prompt version</text>
+        <text x="28" y="436" font-size="12" style="fill:var(--d-5d6078)">Vanilla HTML, CSS and JS.</text><text x="28" y="452" font-size="12" style="fill:var(--d-5d6078)">No framework, no build step.</text>
+        <!-- app -->
+        <rect x="320" y="130" width="330" height="400" rx="12" stroke-width="1.5" style="fill:var(--d-ffffff);stroke:var(--d-e3e5ee)"/>
+        <text x="338" y="158" font-size="15" font-weight="700">Demo app  ·  one per industry</text>
+        <text x="338" y="176" font-size="12" style="fill:var(--d-5d6078)">Python 3, shared core, no real LLM calls</text>
+        <rect x="338" y="192" width="294" height="58" rx="8" style="fill:var(--d-e3f5ea)"/><text x="352" y="216" font-size="13.5" font-weight="600" style="fill:var(--d-14663a)">Scenario engine</text><text x="352" y="236" font-size="12.5" style="fill:var(--d-5d6078)">Question bank, tool calls, grounded answers</text>
+        <rect x="338" y="262" width="294" height="58" rx="8" style="fill:var(--d-fff1d6)"/><text x="352" y="286" font-size="13.5" font-weight="600" style="fill:var(--d-8a5200)">Silent-failure engine</text><text x="352" y="306" font-size="12.5" style="fill:var(--d-5d6078)">Exact 20% (v1.0) or 5% (v2.0), 7 failure modes</text>
+        <rect x="338" y="332" width="294" height="58" rx="8" style="fill:var(--d-e8f0ff)"/><text x="352" y="356" font-size="13.5" font-weight="600" style="fill:var(--d-0f3bb3)">Trace builder</text><text x="352" y="376" font-size="12.5" style="fill:var(--d-5d6078)">Realistic timing, token counts, prompt version</text>
+        <rect x="338" y="402" width="294" height="58" rx="8" style="fill:var(--d-ffe6f4)"/><text x="352" y="426" font-size="13.5" font-weight="600" style="fill:var(--d-c4007a)">OpenInference spans</text><text x="352" y="446" font-size="12.5" style="fill:var(--d-5d6078)">CHAIN › AGENT › LLM · TOOL · LLM, HTTP 200</text>
+        <rect x="338" y="474" width="294" height="40" rx="8" style="fill:var(--d-eceef4)"/><text x="352" y="499" font-size="12.5" style="fill:var(--d-5d6078)">runs/*_ground_truth.csv: the answer key</text>
+        <!-- arize -->
+        <rect x="730" y="10" width="260" height="520" rx="12" stroke-width="2" style="fill:var(--d-ffffff);stroke:var(--d-f3b6d9)"/>
+        <text x="750" y="40" font-size="16" font-weight="700" style="fill:var(--d-c4007a)">Arize AX</text>
+        <text x="750" y="58" font-size="12" style="fill:var(--d-5d6078)">One project per app</text>
+        <g font-size="13.5" font-weight="600" style="fill:var(--d-2f2f45)">
+          <rect x="748" y="76" width="224" height="62" rx="8" style="fill:var(--d-ffe6f4)"/><text x="762" y="100">Tracing and search</text><text x="762" y="120" font-size="12.5" font-weight="400" style="fill:var(--d-5d6078)">Every request, 200 OK</text>
+          <rect x="748" y="150" width="224" height="62" rx="8" style="fill:var(--d-ffe6f4)"/><text x="762" y="174">Evaluations</text><text x="762" y="194" font-size="12.5" font-weight="400" style="fill:var(--d-5d6078)">LLM-as-judge finds the misses</text>
+          <rect x="748" y="224" width="224" height="62" rx="8" style="fill:var(--d-ffe6f4)"/><text x="762" y="248">Annotation queues</text><text x="762" y="268" font-size="12.5" font-weight="400" style="fill:var(--d-5d6078)">Humans review and label</text>
+          <rect x="748" y="298" width="224" height="62" rx="8" style="fill:var(--d-ffe6f4)"/><text x="762" y="322">Datasets and experiments</text><text x="762" y="342" font-size="12.5" font-weight="400" style="fill:var(--d-5d6078)">Bad answers become tests</text>
+          <rect x="748" y="372" width="224" height="62" rx="8" style="fill:var(--d-ffe6f4)"/><text x="762" y="396">Prompt Hub and Playground</text><text x="762" y="416" font-size="12.5" font-weight="400" style="fill:var(--d-5d6078)">Fix v1.0, ship v2.0</text>
+          <rect x="748" y="446" width="224" height="62" rx="8" style="fill:var(--d-ffe6f4)"/><text x="762" y="470">Dashboards and monitors</text><text x="762" y="490" font-size="12.5" font-weight="400" style="fill:var(--d-5d6078)">Failure rate by prompt version</text>
+        </g>
+        <!-- arrows -->
+        <path d="M125 88v42" stroke-width="2" marker-end="url(#a)" fill="none" style="stroke:var(--d-5d6078)"/>
+        <path d="M485 88v42" stroke-width="2" marker-end="url(#a)" fill="none" style="stroke:var(--d-5d6078)"/>
+        <text x="133" y="114" font-size="12" style="fill:var(--d-5d6078)">serves page</text><text x="493" y="114" font-size="12" style="fill:var(--d-5d6078)">launches and proxies</text>
+        <path d="M240 260h78" stroke-width="2" marker-end="url(#a)" fill="none" style="stroke:var(--d-5d6078)"/>
+        <text x="246" y="236" font-size="11.5" style="fill:var(--d-5d6078)">POST</text><text x="246" y="250" font-size="11.5" style="fill:var(--d-5d6078)">/api/chat</text>
+        <path d="M650 430h78" stroke-width="2.5" marker-end="url(#p)" fill="none" style="stroke:var(--d-c4007a)"/>
+        <text x="655" y="418" font-size="11.5" font-weight="600" style="fill:var(--d-c4007a)">OTLP</text>
+        <text x="655" y="452" font-size="11" style="fill:var(--d-5d6078)">Live mode</text><text x="655" y="466" font-size="11" style="fill:var(--d-5d6078)">only</text>
+        <path d="M850 530v18H485v-18" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#p)" fill="none" style="stroke:var(--d-c4007a)"/>
+        <text x="500" y="544" font-size="12" font-weight="600" style="fill:var(--d-c4007a)">Improved prompt v2.0 ships back to the app</text>
+      </svg></div>
+      <div class="legend"><span><i style="background:var(--d-f0e6fa)"></i>Control plane</span><span><i style="background:var(--d-e8f0ff)"></i>What the audience sees</span><span><i style="background:var(--d-fff1d6)"></i>The planted problem</span><span><i style="background:var(--d-ffe6f4)"></i>Where Arize takes over</span></div>
+    </section>
+
+    <section class="card arch">
+      <h2>Technology and why it matters for Arize</h2>
+      <p class="sub">Nothing here is exotic on purpose. The stack is small so the story stays on what Arize adds.</p>
+      <div class="tw"><table>
+        <thead><tr><th>Technology</th><th>What it does here</th><th>Why it matters for the Arize demo</th></tr></thead>
+        <tbody>
+          <tr><td>OpenTelemetry<small><span class="kind">open standard</span></small></td><td>Carries spans from each app to Arize over OTLP.</td><td>Shows Arize needs no proprietary agent. The same pipeline you already run for Dynatrace can feed it.</td></tr>
+          <tr><td>OpenInference<small><span class="kind a">AI semantics</span></small></td><td>Span kinds and attributes for AGENT, LLM and TOOL steps, plus prompt version.</td><td>Gives Arize the structure to render agent traces, token counts and tool calls without custom parsing.</td></tr>
+          <tr><td>arize.otel<small><span class="kind a">Arize SDK</span></small></td><td>One <code>register()</code> call sets the space, key and project.</td><td>Setup is a few lines, so each new app lands in its own project.</td></tr>
+          <tr><td>Planted silent failures<small><span class="kind">demo design</span></small></td><td>Seven failure modes, exact rates per prompt version, every request HTTP 200.</td><td>Proves why uptime and status codes miss quality problems, and why you need evals and review.</td></tr>
+          <tr><td>Prompt versions v1.0 / v2.0<small><span class="kind a">Prompt Hub</span></small></td><td>Each trace is tagged with the prompt version that produced it.</td><td>Lets you show a before and after: roughly 20% bad answers drops to about 5%.</td></tr>
+          <tr><td>Ground-truth CSV<small><span class="kind">demo design</span></small></td><td>A file per traffic run listing which requests were planted failures.</td><td>An answer key to check Arize's evaluators against.</td></tr>
+          <tr><td>Python and plain web UI<small><span class="kind">simple on purpose</span></small></td><td>Stdlib HTTP server, one shared core, vanilla front end.</td><td>Runs anywhere with no install step, and the audience sees a realistic product, not a test harness.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="card arch" id="value" aria-labelledby="value-h">
+      <h2 id="value-h">The value story</h2>
+      <p class="sub">An AI assistant can be up, fast and returning 200 while quietly failing users. These demos let you walk that gap live.</p>
+      <div class="vp">
+        <div><b>200 OK</b><span>Every request looks healthy to classic monitoring, yet about one in five answers is wrong or empty.</span></div>
+        <div><b>~20% → ~5%</b><span>Fix the prompt, compare versions in Arize, and show the failure rate falling on the same traffic.</span></div>
+        <div><b>8 industries</b><span>Banking, retail, airline, pharma, healthcare, utilities, telecom and insurance, so every audience sees their world.</span></div>
+      </div>
+      <div class="loop">
+        <div class="step"><h3>Generate traffic</h3><p>Run the traffic simulator on prompt v1.0.</p></div>
+        <div class="step"><h3>Trace everything</h3><p>Every request arrives as an agent trace, all 200 OK.</p><span class="ar">Arize Tracing</span></div>
+        <div class="step"><h3>Find the misses</h3><p>Evaluations flag deflections, wrong facts and refusals.</p><span class="ar">Evals, annotation queues</span></div>
+        <div class="step"><h3>Improve the prompt</h3><p>Turn bad answers into a dataset, test a fix in the Playground.</p><span class="ar">Datasets, Prompt Hub</span></div>
+        <div class="step"><h3>Prove it</h3><p>Switch to v2.0, rerun, and watch the failure rate drop.</p><span class="ar">Dashboards</span></div>
+      </div>
+      <p class="fine">Traces are only sent when the hub is in Live mode. In Dry run the apps behave the same and nothing leaves your machine.</p>
+    </section>
+
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let live=false, demos=[], busy=new Set(), confirmed=false;
+const GROUPS=[['Financial services',['bank','insurance']],['Retail, travel and telecom',['retail','airline','telecom']],['Regulated and essential services',['pharma','health','utilities']]];
+const ICONS={
+bank:'<path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20.5h18"/>',
+retail:'<path d="M6 8h12l1 12H5z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+airline:'<path d="M2.5 15.5l8-3V6a1.5 1.5 0 0 1 3 0v6.5l8 3v2l-8-2v4l2 1.5v1.5L12 21.5 8.5 22.5V21l2-1.5v-4l-8 2z"/>',
+pharma:'<path d="M10.5 3.8l-6.7 6.7a4.7 4.7 0 0 0 6.7 6.7l6.7-6.7a4.7 4.7 0 0 0-6.7-6.7z"/><path d="M7.2 13.8l6.6-6.6"/>',
+health:'<path d="M9 3.5h6V9h5.5v6H15v5.5H9V15H3.5V9H9z"/>',
+utilities:'<path d="M13 2.5L4.5 14H11l-1 7.5L19.5 10H13z"/>',
+telecom:'<path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M12 19.5h.01"/>',
+insurance:'<path d="M12 3l8 3v6c0 4.8-3.3 7.9-8 9-4.7-1.1-8-4.2-8-9V6z"/><path d="M8.7 12l2.3 2.3 4.3-4.6"/>'};
+const icon=(id,px)=>`<svg width="${px}" height="${px}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[id]||''}</svg>`;
+const post=(u,b)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b||{})}).then(r=>r.json());
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function setMode(l){live=l;render();$('m-dry').setAttribute('aria-pressed',!l);$('m-live').setAttribute('aria-pressed',l);
+  $('note').className='note'+(l?' live':'');
+  $('note').innerHTML=l?'<b>Live:</b> apps you launch now send traces to your Arize space. Each app creates its own project on its first trace.':'Dry run: apps run fully, but nothing is sent to Arize. Choose Live to send traces.';}
+$('m-dry').onclick=()=>setMode(false);
+$('m-live').onclick=()=>{ if(!confirmed && !confirm('Live mode sends traces to your Arize space and creates one project per app. Continue?')) return; confirmed=true; setMode(true); };
+$('stopall').onclick=async()=>{await post('/api/stop-all');refresh()};
+$('theme').onclick=()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('hub-theme',t)}catch(e){}};
+function mismatch(d){ return d.state==='running' && d.managed && ((live && d.mode==='dry-run') || (!live && d.mode==='live')); }
+function chip(d){
+  const starting=d.state==='starting'||(busy.has(d.id)&&d.state!=='running');
+  if(d.state==='running') return d.mode==='live'?['live','Running · Live']:d.mode==='dry-run'?['run','Running · Dry run']:['run','Running'];
+  if(starting) return ['starting','Starting…'];
+  if(d.state==='failed') return ['failed','Failed to start'];
+  return ['','Stopped'];
+}
+function detail(d){
+  if(mismatch(d)) return [`Not the mode selected above.`,true];
+  if(d.state==='failed') return [d.error||'',false];
+  if(d.state==='running') return [d.mode==='live'&&d.project?`Arize project: ${d.project}`:`Port ${d.port}`,false];
+  return [`Port ${d.port}`,false];
+}
+function render(){
+  const by=Object.fromEntries(demos.map(d=>[d.id,d]));
+  $('side').innerHTML=demos.map(d=>`<button class="ni" type="button" data-jump="${d.id}"><span class="ico" style="background:${d.ink};color:${d.bg}" aria-hidden="true">${icon(d.id,14)}</span>${esc(d.name)}<span class="dot ${d.state}" title="${esc(d.state)}"></span></button>`).join('');
+  $('list').innerHTML=GROUPS.map(([t,ids])=>{
+    const cards=ids.map(i=>by[i]).filter(Boolean).map(d=>{
+      const [cc,ct]=chip(d), [dt,warn]=detail(d), run=d.state==='running', b=busy.has(d.id);
+      const acts=run&&mismatch(d)?`<button class="btn pri" data-restart="${d.id}" type="button" ${b?'disabled':''}>Restart ${live?'live':'dry run'}</button><button class="btn" data-open="${d.id}" type="button">Open as is</button>`
+        :run?`<button class="btn pri" data-open="${d.id}" type="button">Open</button>`
+        :`<button class="btn pri" data-go="${d.id}" type="button" ${b?'disabled':''}>Launch</button>`;
+      return `<article class="app" id="demo-${d.id}"><div class="r"><div class="tile" style="background:${d.ink};color:${d.bg}" aria-hidden="true">${icon(d.id,26)}</div><div><h3>${esc(d.name)}</h3><div class="s">${esc(d.sector)} · ${esc(d.assistant)}</div></div></div>
+<p>${esc(d.use)}</p><p><b>Find in Arize:</b> ${esc(d.silent)}</p>
+<div class="f"><span class="chip ${cc}">${esc(ct)}</span><div class="act">${acts}${run&&d.managed&&!mismatch(d)?`<button class="btn" data-stop="${d.id}" type="button">Stop</button>`:''}</div><div class="detail ${warn?'warn':''}">${esc(dt)}</div></div></article>`}).join('');
+    return cards?`<section class="card sec" style="margin-bottom:12px"><h2>${t}</h2><div class="grid">${cards}</div></section>`:'';
+  }).join('');
+}
+$('side').addEventListener('click',e=>{const b=e.target.closest('[data-jump]');if(b){const el=$('demo-'+b.dataset.jump);if(el){el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});}}});
+$('list').addEventListener('click',async e=>{
+  const b=e.target.closest('button'); if(!b) return;
+  if(b.dataset.open){ location.href=demos.find(x=>x.id===b.dataset.open).url; return; }
+  if(b.dataset.restart){ const id=b.dataset.restart; busy.add(id); render(); await post('/api/stop',{id});
+    const t1=Date.now(); while(Date.now()-t1<6000){ await new Promise(r=>setTimeout(r,400)); await refresh(); if(demos.find(x=>x.id===id).state!=='running') break; }
+    await post('/api/start',{id,live}); const t0=Date.now(); const iv=setInterval(async()=>{ await refresh(); const d=demos.find(x=>x.id===id);
+      if(d.state==='running'){clearInterval(iv);busy.delete(id);location.href=d.url} else if(d.state==='failed'||Date.now()-t0>25000){clearInterval(iv);busy.delete(id);render()} },700); return; }
+  if(b.dataset.stop){ await post('/api/stop',{id:b.dataset.stop}); refresh(); return; }
+  if(b.dataset.go){ const id=b.dataset.go; busy.add(id); render(); await post('/api/start',{id,live});
+    const t0=Date.now(); const iv=setInterval(async()=>{ await refresh(); const d=demos.find(x=>x.id===id);
+      if(d.state==='running'){clearInterval(iv);busy.delete(id);location.href=d.url}
+      else if(d.state==='failed'||Date.now()-t0>25000){clearInterval(iv);busy.delete(id);render()} },700); }
+});
+async function refresh(){ try{ demos=await fetch('/api/demos').then(r=>r.json()); render(); }catch(e){} }
+setMode(false); refresh(); setInterval(refresh,4000);
+</script>
+</body>
+</html>

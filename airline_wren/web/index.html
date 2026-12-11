@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wren Air: Book flights, manage trips</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/core/kit.css">
+<style>
+:root{--navy:#0B1F4B;--navy2:#16306B;--ink:#0F1D3D;--mu:#455474;--bg:#FFFFFF;--sky:#E5EFFF;--sky2:#F3F7FF;--ln:#DAE3F2;--bd:#AEBDD6;--sun:#FF7A36;--sun-dk:#F0621D;--sun-lt:#FFE2CE;--ok:#0A6B52;--okbg:#DDF4EA;
+--k-ink:var(--ink);--k-mu:var(--mu);--k-ln:var(--ln);--k-pn:#fff;--k-sub:var(--sky2);--k-bd:var(--bd);--k-pr:var(--navy);--k-pr-dk:var(--navy2);--k-onpr:#fff;--k-ac:var(--ok);--k-r:18px;--k-stage:#D4DEF0;--k-font-display:'Sora',sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit}button,input,select{font-family:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #1A56DB;outline-offset:3px;border-radius:10px}
+::selection{background:var(--sun);color:var(--navy)}
+input{caret-color:var(--sun-dk)}
+h1,h2,h3{font-family:'Sora',sans-serif;margin:0;text-wrap:balance;color:var(--navy)}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+
+header.top{background:#fff;border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:30}
+.hd{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;font-family:'Sora',sans-serif;font-weight:700;font-size:26px;letter-spacing:-.03em;color:var(--navy)}
+.logo svg{width:34px;height:34px}
+nav.m{display:flex;gap:2px}
+nav.m a{min-height:44px;display:inline-flex;align-items:center;padding:0 14px;border-radius:12px;text-decoration:none;font-weight:600;color:var(--mu)}
+nav.m a:hover{background:var(--sky2);color:var(--navy)}nav.m a[aria-current]{color:var(--navy);box-shadow:inset 0 -3px 0 var(--sun)}
+.hd-r{margin-left:auto;display:flex;gap:6px;align-items:center}
+.ib{min-height:46px;min-width:46px;border:0;background:none;border-radius:14px;color:var(--navy);display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:15px;padding:0 12px}
+.ib:hover{background:var(--sky2)}
+.ib.member{background:var(--sky);padding:0 16px 0 10px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+.hero{margin-top:24px;background:var(--sky);border-radius:36px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;position:relative;padding:64px 16px 140px 64px;min-height:560px}
+.hero h1{font-size:clamp(44px,6.6vw,92px);line-height:.98;font-weight:700;letter-spacing:-.035em;max-width:9ch}
+.hero p.lead{margin:24px 0 0;font-size:19px;max-width:40ch;color:#2A3B5E}
+.hero .art{align-self:stretch;position:relative;min-height:320px}
+.hero .art svg{position:absolute;right:0;bottom:-140px;width:min(100%,640px);height:auto}
+
+.find{position:relative;z-index:2;margin:-96px 32px 0;background:#fff;border-radius:28px;padding:22px 24px 24px;box-shadow:0 18px 40px -12px rgba(11,31,75,.22),0 2px 6px rgba(11,31,75,.08);border:1px solid var(--ln)}
+.trip-type{display:inline-flex;background:var(--sky2);border-radius:14px;padding:4px;gap:2px;margin-bottom:16px}
+.trip-type input{position:absolute;opacity:0;pointer-events:none}
+.trip-type label{min-height:44px;display:inline-flex;align-items:center;padding:0 18px;border-radius:11px;font-weight:600;color:var(--mu);cursor:pointer}
+.trip-type input:checked+label{background:var(--navy);color:#fff}
+.trip-type input:focus-visible+label{outline:3px solid #1A56DB;outline-offset:2px}
+.ff{display:grid;grid-template-columns:1.2fr 1.2fr 1fr 1fr .9fr auto;gap:12px;align-items:end}
+.fld{display:flex;flex-direction:column;gap:6px;min-width:0}
+.fld span{font-size:13.5px;font-weight:600;color:var(--mu)}
+.fld input,.fld select{min-height:56px;border:1.5px solid var(--bd);border-radius:14px;padding:0 14px;font-size:17px;font-weight:600;color:var(--navy);background:#fff;width:100%}
+.fld input:hover,.fld select:hover{border-color:var(--navy)}
+.go{min-height:56px;padding:0 30px;border-radius:14px;border:0;background:var(--sun);color:var(--navy);font-weight:700;font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.go:hover{background:var(--sun-dk)}
+.go:active{transform:translateY(1px)}
+
+.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:72px 0 24px}
+.sh h2{font-size:clamp(28px,3.4vw,44px);line-height:1.05;font-weight:700;letter-spacing:-.03em}
+.sh a{white-space:nowrap;font-weight:700;color:var(--navy);min-height:44px;display:inline-flex;align-items:center}
+.trip{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:28px;align-items:start}
+
+.pass{display:grid;grid-template-columns:minmax(0,1fr) 220px;background:#fff;border:1.5px solid var(--navy);border-radius:28px;overflow:hidden}
+.pass .main{padding:28px 32px}
+.pass .meta{display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--mu);font-weight:600;font-size:15px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--okbg);color:var(--ok);font-weight:700;font-size:14px;padding:5px 12px 5px 10px;border-radius:999px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.route{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;margin:22px 0 6px}
+.route .code{font-family:'Sora',sans-serif;font-weight:700;font-size:clamp(44px,5vw,68px);line-height:1;letter-spacing:-.03em;color:var(--navy)}
+.route .city{font-size:15px;color:var(--mu);margin-top:6px}
+.route .r{text-align:right}
+.flightline{display:flex;align-items:center;gap:10px;color:var(--navy)}
+.flightline i{flex:1;height:0;border-top:2px dashed var(--bd)}
+.flightline svg{width:30px;height:30px;fill:var(--sun);stroke:var(--navy);stroke-width:1.4;stroke-linejoin:round}
+.times{display:flex;justify-content:space-between;font-weight:700;font-size:20px;color:var(--navy);margin-top:4px}
+.times small{display:block;font-size:14px;font-weight:500;color:var(--mu)}
+.then{margin-top:22px;border-top:1px dashed var(--bd);padding-top:16px;display:grid;gap:10px}
+.then div{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.then b{color:var(--navy);min-width:62px}
+.then span{color:var(--mu)}
+.stub{background:var(--sky2);padding:28px 24px;border-left:2px dashed var(--bd);display:flex;flex-direction:column;gap:14px;position:relative}
+.stub dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.stub dt{font-size:13px;color:var(--mu);font-weight:600}
+.stub dd{margin:2px 0 0;font-family:'Sora',sans-serif;font-weight:700;font-size:26px;color:var(--navy);letter-spacing:-.02em}
+.bars{height:54px;margin-top:auto;border-radius:6px;background:repeating-linear-gradient(90deg,var(--navy) 0 2px,transparent 2px 5px,var(--navy) 5px 6px,transparent 6px 10px,var(--navy) 10px 13px,transparent 13px 15px)}
+.pnr{font-size:13px;color:var(--mu);font-weight:600;letter-spacing:.04em}
+
+.fs{margin-top:20px;border:1px solid var(--ln);border-radius:24px;padding:8px 8px}
+.fs h3{font-size:18px;padding:14px 16px 6px;font-weight:600}
+.fs ul{list-style:none;margin:0;padding:0}
+.fs li{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-top:1px solid var(--ln)}
+.fs li:first-child{border-top:0}
+.fs .fn{font-family:'Sora',sans-serif;font-weight:700;color:var(--navy)}
+.fs .rt{font-weight:600}.fs .rt small{display:block;color:var(--mu);font-weight:500;font-size:14px}
+.chip.sched{background:var(--sky);color:var(--navy2)}.chip.sched i{background:var(--navy2)}
+
+.side{display:flex;flex-direction:column;gap:20px}
+.miles{background:var(--navy);color:#fff;border-radius:28px;padding:28px;position:relative;overflow:hidden}
+.miles h2{color:#fff;font-size:22px;font-weight:600}
+.miles .bal{font-family:'Sora',sans-serif;font-weight:700;font-size:44px;letter-spacing:-.03em;margin:14px 0 2px;line-height:1.05}
+.miles p{margin:0;color:#C6D4F0;font-size:15.5px}
+.meter{height:10px;background:#2A4586;border-radius:99px;margin:20px 0 10px;overflow:hidden}
+.meter i{display:block;height:100%;width:59%;background:var(--sun);border-radius:99px}
+.miles .tiny{font-size:14px;color:#C6D4F0}
+.miles .go{margin-top:20px;width:100%}
+.miles svg.wing{position:absolute;right:-30px;top:-20px;width:150px;opacity:.12;fill:#fff}
+.quick{border:1px solid var(--ln);border-radius:24px;padding:8px}
+.quick h3{font-size:18px;padding:14px 14px 6px;font-weight:600}
+.quick button{width:100%;display:flex;align-items:center;gap:14px;min-height:56px;padding:0 14px;border:0;background:none;border-radius:14px;font-size:16px;font-weight:600;color:var(--navy);text-align:left}
+.quick button:hover{background:var(--sky2)}
+.quick button .ico{color:var(--sun-dk)}
+.quick button em{margin-left:auto;font-style:normal;font-weight:500;color:var(--mu);font-size:14px}
+
+.dest{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:230px 230px;gap:16px}
+.d{position:relative;border-radius:28px;overflow:hidden;border:0;padding:0;text-align:left;color:var(--navy);display:block}
+.d svg.sc{position:absolute;inset:0;width:100%;height:100%}
+.d .cap{position:absolute;left:16px;bottom:16px;right:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.d .nm{background:#fff;border-radius:14px;padding:8px 14px;font-family:'Sora',sans-serif;font-weight:600;font-size:17px}
+.d .pr{background:var(--navy);color:#fff;border-radius:14px;padding:8px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+.d:hover .pr{background:var(--sun);color:var(--navy)}
+.d.big{grid-row:1/3;grid-column:1}
+.d.big .nm{font-size:24px}
+.d.wide{grid-column:2/4}
+.offer{margin-top:20px;background:var(--sun);border-radius:28px;padding:30px 36px;display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;color:var(--navy)}
+.offer h2{font-size:clamp(24px,2.8vw,34px);font-weight:700;letter-spacing:-.03em}
+.offer p{margin:8px 0 0;max-width:56ch;color:#2B2144;font-size:16.5px}
+.offer .go{background:var(--navy);color:#fff}.offer .go:hover{background:var(--navy2)}
+.pt{margin-top:56px}
+footer{padding:36px 0 120px;color:var(--mu);font-size:14px;line-height:1.6;max-width:80ch}
+
+@media (max-width:1100px){.ff{grid-template-columns:1fr 1fr 1fr 1fr}.ff .go{grid-column:1/5}.trip{grid-template-columns:1fr}.hero{padding:48px 0 120px 40px}}
+@media (max-width:900px){nav.m{display:none}.hero{grid-template-columns:1fr;padding:40px 28px 0;min-height:0}.hero .art{min-height:200px;margin-top:0}.hero .art svg{position:relative;bottom:-1px;right:auto;display:block;width:100%;max-width:520px;margin:0 auto}.find{margin:-8px 16px 0}
+ .dest{grid-template-columns:1fr 1fr;grid-template-rows:auto}.d{min-height:200px}.d.big{grid-column:1/3;grid-row:auto;min-height:260px}.d.wide{grid-column:1/3}}
+@media (max-width:640px){.wrap{padding:0 16px}.hd{height:64px;gap:8px}.logo{font-size:23px}.ib .lbl{display:none}.ib.member{padding:0 10px}
+ .hero{border-radius:26px;margin-top:14px;padding:32px 20px 0}.hero p.lead{font-size:17px}.find{margin:0 8px;padding:16px;border-radius:22px;position:relative;top:-1px}
+ .ff{grid-template-columns:1fr 1fr}.ff .fld.a,.ff .fld.b{grid-column:1/3}.ff .go{grid-column:1/3}
+ .sh{margin:52px 0 18px}.pass{grid-template-columns:1fr;border-radius:22px}.pass .main{padding:22px 20px}.stub{border-left:0;border-top:2px dashed var(--bd)}
+ .stub dl{grid-template-columns:repeat(4,1fr)}.stub dd{font-size:22px}.bars{height:40px}
+ .route{gap:10px}.fs li{grid-template-columns:72px minmax(0,1fr);}.fs li .chip{grid-column:2;justify-self:start}
+ .dest{gap:12px}.d.big,.d.wide,.d{grid-column:1/3;min-height:180px;border-radius:22px}.d.big{min-height:220px}
+ .offer{padding:24px 20px;border-radius:22px}.miles{padding:24px 20px;border-radius:22px}.miles .bal{font-size:38px}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="top"><div class="wrap hd">
+  <a class="logo" href="#top" aria-label="Wren Air home"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#0B1F4B"/><circle cx="22" cy="12" r="5.5" fill="#FF7A36"/><path d="M5 25c5-1 9-4 13-8 3 4 7 6 11 6-4 3-9 4-13 3-3 0-7-1-11-1z" fill="#fff"/></svg>Wren Air</a>
+  <nav class="m" aria-label="Main"><a href="#top" aria-current="page">Book</a><a href="#trip">Manage trip</a><a href="#trip">Check-in</a><a href="#status">Flight status</a><a href="#miles">Wren Miles</a><a href="#help">Help</a></nav>
+  <div class="hd-r">
+    <button class="ib" type="button" data-stub="Language and currency" aria-label="Language and currency"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></button>
+    <button class="ib member" type="button" data-stub="Account"><span class="av" aria-hidden="true">M</span><span class="lbl">Maya O.</span></button>
+  </div>
+</div></header>
+
+<main class="wrap" id="top">
+  <section class="hero" aria-labelledby="hero-h">
+    <div>
+      <h1 id="hero-h">Where to next, Maya?</h1>
+      <p class="lead"><span data-greeting>Hello</span>. Winter fares from Portland start at $79 each way, and your trip to Chicago is a week away.</p>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 640 520">
+        <circle cx="400" cy="300" r="150" fill="#FF7A36"/>
+        <circle cx="400" cy="300" r="190" fill="none" stroke="#FFB48A" stroke-width="2" stroke-dasharray="3 9"/>
+        <ellipse cx="170" cy="150" rx="70" ry="22" fill="#fff"/><ellipse cx="215" cy="136" rx="46" ry="22" fill="#fff"/><ellipse cx="520" cy="110" rx="56" ry="18" fill="#fff"/><ellipse cx="552" cy="98" rx="34" ry="16" fill="#fff"/>
+        <path d="M0 520V420l90-70 70 50 100-120 90 110 80-60 110 90 100-70v170z" fill="#16306B"/>
+        <path d="M0 520V470l120-50 100 40 120-70 130 80 170-50v90z" fill="#0B1F4B"/>
+        <g transform="translate(250 140) rotate(-12)"><path d="M0 24 120 14 70 0l-8 0 22 14-44 2-26-16h-8l14 20-30 2-12-8-6 2 8 12-8 12 6 2 12-8 30 2-14 20h8l26-16 44 2-22 14h8l50-14z" fill="#fff" stroke="#0B1F4B" stroke-width="3" stroke-linejoin="round" transform="scale(1.5) translate(0 -4)"/></g>
+        <path d="M70 250c60-30 110-50 150-60" fill="none" stroke="#0B1F4B" stroke-width="2.5" stroke-dasharray="2 10" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <form class="find" aria-label="Search flights" onsubmit="return false">
+    <div class="trip-type" role="radiogroup" aria-label="Trip type">
+      <input type="radio" name="tt" id="tt-rt" checked><label for="tt-rt">Round trip</label>
+      <input type="radio" name="tt" id="tt-ow"><label for="tt-ow">One way</label>
+    </div>
+    <div class="ff">
+      <label class="fld a"><span>From</span><input type="text" value="Portland (PDX)" autocomplete="off"></label>
+      <label class="fld b"><span>To</span><input type="text" value="Seattle (SEA)" autocomplete="off"></label>
+      <label class="fld"><span>Depart</span><input type="date" value="2026-12-28"></label>
+      <label class="fld"><span>Return</span><input type="date" value="2027-01-02"></label>
+      <label class="fld"><span>Travelers</span><select><option>1 adult</option><option>2 adults</option><option>2 adults, 1 child</option></select></label>
+      <button class="go" type="button" data-stub="Flight search"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Search flights</button>
+    </div>
+  </form>
+
+  <div class="sh" id="trip"><h2>Your trip to Chicago</h2><a href="#trip" data-stub="Manage trip">Manage trip</a></div>
+  <section class="trip">
+    <div>
+      <article class="pass" aria-label="Boarding pass, flight WR412">
+        <div class="main">
+          <div class="meta"><span>Fri, Dec 18 · WR412 · Wren Saver</span><span class="chip"><i></i>On time</span></div>
+          <div class="route">
+            <div><div class="code">PDX</div><div class="city">Portland</div></div>
+            <div class="flightline" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M2 14l9-1 4-9h2l-2 9 6 .5v2l-6 .5 2 7h-2l-4-6-9-1z" transform="rotate(-90 12 12) translate(0 0)"/></svg><i></i></div>
+            <div class="r"><div class="code">DEN</div><div class="city">Denver</div></div>
+          </div>
+          <div class="times"><div>7:15 AM<small>Departs Pacific</small></div><div style="text-align:right">10:30 AM<small>Arrives Mountain</small></div></div>
+          <div class="then">
+            <div><b>Then</b><span>WR238 Denver to Chicago O'Hare, 12:05 PM to 3:20 PM, gate B44, seat 17A. 95 minute connection.</span></div>
+            <div><b>Dec 22</b><span>WR557 Chicago to Portland, 5:40 PM to 8:05 PM, seat 22F.</span></div>
+          </div>
+        </div>
+        <div class="stub">
+          <dl><div><dt>Gate</dt><dd>D6</dd></div><div><dt>Seat</dt><dd>14C</dd></div><div><dt>Boarding</dt><dd>6:35</dd></div><div><dt>Group</dt><dd>2</dd></div></dl>
+          <div class="bars" aria-hidden="true"></div>
+          <div class="pnr">Booking WR7K2Q</div>
+        </div>
+      </article>
+
+      <section class="fs" id="status" aria-labelledby="fs-h">
+        <h3 id="fs-h">Flight status</h3>
+        <ul>
+          <li><span class="fn">WR412</span><span class="rt">Portland to Denver<small>Dec 18 · Gate D6</small></span><span class="chip"><i></i>On time</span></li>
+          <li><span class="fn">WR238</span><span class="rt">Denver to Chicago<small>Dec 18 · Gate B44</small></span><span class="chip"><i></i>On time</span></li>
+          <li><span class="fn">WR557</span><span class="rt">Chicago to Portland<small>Dec 22 · Gate assigned 24 hours before</small></span><span class="chip sched"><i></i>Scheduled</span></li>
+        </ul>
+      </section>
+    </div>
+
+    <aside class="side" aria-label="Trip tools and miles">
+      <section class="miles" id="miles" aria-labelledby="mi-h">
+        <svg class="wing" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 14l9-1 4-9h2l-2 9 6 .5v2l-6 .5 2 7h-2l-4-6-9-1z"/></svg>
+        <h2 id="mi-h">Wren Miles Silver</h2>
+        <div class="bal">48,250 miles</div>
+        <p>Enough for a round trip to Honolulu.</p>
+        <div class="meter" role="progressbar" aria-label="Progress to Gold status" aria-valuemin="0" aria-valuemax="25000" aria-valuenow="14820"><i></i></div>
+        <div class="tiny">14,820 of 25,000 qualifying miles to Gold</div>
+        <button class="go" type="button" data-stub="Wren Miles">Use my miles</button>
+      </section>
+      <section class="quick" aria-labelledby="q-h">
+        <h3 id="q-h">Before you fly</h3>
+        <button type="button" data-stub="Online check-in"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Check in<em>Opens Dec 17</em></button>
+        <button type="button" data-stub="Select seats"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h6a3 3 0 0 1 3 3v6H7zM7 13v7M16 13h3v7M7 17h12"/></svg>Choose seats</button>
+        <button type="button" data-stub="Add bags"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="8" width="14" height="12" rx="3"/><path d="M9 8V5h6v3M9 12v4M15 12v4"/></svg>Add bags</button>
+        <button type="button" data-stub="Change flight"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>Change flight</button>
+        <button type="button" data-stub="Special assistance"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 8v6h5l2 6M8 12a5 5 0 1 0 7 6"/></svg>Special assistance</button>
+      </section>
+    </aside>
+  </section>
+
+  <div class="sh"><h2>Winter fares from Portland</h2><a href="#top" data-stub="All destinations">All destinations</a></div>
+  <section class="dest" aria-label="Destinations">
+    <button class="d big" type="button" data-stub="Honolulu" aria-label="Honolulu from $389">
+      <svg class="sc" viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="480" fill="#FFD6BC"/><circle cx="250" cy="190" r="90" fill="#FF7A36"/><rect y="270" width="400" height="210" fill="#2D6FD6"/><path d="M0 300q50-20 100 0t100 0 100 0 100 0v20q-50 20-100 0t-100 0-100 0-100 0z" fill="#5B95E6"/><path d="M0 350q50-20 100 0t100 0 100 0 100 0v20q-50 20-100 0t-100 0-100 0-100 0z" fill="#1F55B0"/><path d="M60 480V330" stroke="#0B1F4B" stroke-width="8" stroke-linecap="round"/><path d="M60 330c-30-10-45-30-50-45M60 330c30-10 45-30 50-45M60 330c-20-25-10-45 0-60M60 330c20-25 10-45 0-60" fill="none" stroke="#0B1F4B" stroke-width="7" stroke-linecap="round"/></svg>
+      <span class="cap"><span class="nm">Honolulu</span><span class="pr">from $389</span></span></button>
+    <button class="d" type="button" data-stub="Seattle" aria-label="Seattle from $79" style="background:#E5EFFF">
+      <svg class="sc" viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="230" fill="#E5EFFF"/><circle cx="220" cy="70" r="34" fill="#FF7A36"/><path d="M0 180l60-70 40 40 50-80 70 90 80-60v130H0z" fill="#16306B"/><rect x="40" y="120" width="10" height="60" fill="#0B1F4B"/><path d="M45 90l-18 30h36zM45 70l-14 24h28z" fill="#0B1F4B"/></svg>
+      <span class="cap"><span class="nm">Seattle</span><span class="pr">from $79</span></span></button>
+    <button class="d" type="button" data-stub="San Francisco" aria-label="San Francisco from $119">
+      <svg class="sc" viewBox="0 0 300 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="230" fill="#FFE2CE"/><circle cx="90" cy="80" r="30" fill="#FF7A36"/><rect y="150" width="300" height="80" fill="#5B95E6"/><path d="M30 150V80M270 150V80M30 84q120 70 240 0M30 110h240M80 150V98M130 150V108M180 150V108M230 150V98" fill="none" stroke="#0B1F4B" stroke-width="5" stroke-linecap="round"/></svg>
+      <span class="cap"><span class="nm">San Francisco</span><span class="pr">from $119</span></span></button>
+    <button class="d wide" type="button" data-stub="Denver" aria-label="Denver from $129">
+      <svg class="sc" viewBox="0 0 620 230" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="620" height="230" fill="#DCE8FF"/><circle cx="470" cy="62" r="30" fill="#FF7A36"/><path d="M0 230V150l90-80 70 60 90-90 100 110 70-50 100 80 100-60v110z" fill="#16306B"/><path d="M250 40l-26 30h20l12 14 12-14h20zM90 70l-20 20h40z" fill="#fff"/><path d="M0 230v-40l130-30 140 30 160-40 190 40v40z" fill="#0B1F4B"/></svg>
+      <span class="cap"><span class="nm">Denver</span><span class="pr">from $129</span></span></button>
+  </section>
+
+  <section class="offer" aria-labelledby="of-h">
+    <div><h2 id="of-h">First checked bag free for Silver members.</h2><p>Wren Miles Silver and above skip the first checked bag fee on every fare, Wren Saver included. Silver members also earn 25% bonus miles on every flight.</p></div>
+    <button class="go" type="button" data-stub="Wren Miles benefits">See member benefits</button>
+  </section>
+
+  <div class="pt"><div id="presenter-slot"></div></div>
+  <footer>Wren Air is a fictional airline used for an Arize AX observability demo. All names, flights, bookings and fares are synthetic.</footer>
+</main>
+</div>
+<div id="assistant-slot" data-mode="launcher" data-label="Ask Wren"></div>
+<script src="/core/kit.js"></script>
+</body>
+</html>

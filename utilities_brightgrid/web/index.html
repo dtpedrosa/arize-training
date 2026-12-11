@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Brightgrid Energy: My energy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/core/kit.css">
+<style>
+:root{--bg:#090F16;--pn:#111A25;--sub:#192534;--ln:#223042;--bd:#3B4C61;--ink:#EBF1F7;--mu:#9DAEC1;--lime:#C6EF2E;--lime-dk:#AAD41C;--amber:#FFB638;--cyan:#59C6F2;--red:#FF8A6B;
+--k-ink:var(--ink);--k-mu:var(--mu);--k-ln:var(--ln);--k-pn:var(--pn);--k-sub:var(--sub);--k-bd:var(--bd);--k-pr:var(--lime);--k-pr-dk:var(--lime-dk);--k-onpr:#0A1119;--k-ac:var(--lime);--k-r:18px;--k-stage:#05090E;--k-font-display:'Sora',sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+a{color:inherit}button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px;border-radius:8px}
+::selection{background:var(--lime);color:#0A1119}
+input,textarea{caret-color:var(--lime)}
+*{scrollbar-color:var(--bd) var(--pn);scrollbar-width:thin}
+h1,h2,h3{font-family:'Sora',sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance;line-height:1.15}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1360px;margin:0 auto;padding:0 32px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+header.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--ln)}
+.hd{display:flex;align-items:center;gap:28px;min-height:68px}
+.logo{font-family:'Sora',sans-serif;font-weight:700;font-size:22px;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}
+.logo i{width:32px;height:32px;border-radius:10px;background:var(--lime);display:flex;align-items:center;justify-content:center;color:#0A1119}
+.logo i svg{width:18px;height:18px;fill:currentColor}
+nav.m{display:flex;gap:2px}
+nav.m a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;color:var(--mu)}
+nav.m a:hover{background:var(--sub);color:var(--ink)}
+nav.m a[aria-current]{color:var(--ink);background:var(--sub)}
+.hd-r{margin-left:auto;display:flex;gap:6px;align-items:center}
+.ib{min-width:44px;min-height:44px;border:0;background:none;border-radius:12px;color:var(--ink);display:flex;align-items:center;justify-content:center;gap:10px;font-weight:600;font-size:15px;padding:0 12px}
+.ib:hover{background:var(--sub)}
+.av{width:30px;height:30px;border-radius:50%;background:var(--sub);border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:12px;font-weight:600;color:var(--lime)}
+
+.intro{padding:36px 0 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.intro h1{font-size:clamp(28px,3.2vw,40px);font-weight:600}
+.intro p{margin:8px 0 0;color:var(--mu);font-size:16px}
+.intro .when{color:var(--mu);font-size:14.5px}
+
+.board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 404px;gap:20px;align-items:start;grid-template-areas:"outage outage assistant" "bill rate assistant" "usage usage assistant" "pay meter assistant"}
+.pan{background:var(--pn);border:1px solid var(--ln);border-radius:20px;padding:26px}
+.pan h2{font-size:19px;font-weight:600}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px}
+.sm{font-size:14px;color:var(--mu);margin-top:4px}
+.b-outage{grid-area:outage}.b-bill{grid-area:bill}.b-rate{grid-area:rate}.b-asst{grid-area:assistant;position:sticky;top:84px}.b-usage{grid-area:usage}.b-pay{grid-area:pay}.b-meter{grid-area:meter}
+.b-pay,.b-meter,.b-rate,.b-bill{align-self:stretch}
+
+.btn{min-height:48px;padding:0 22px;border-radius:14px;border:1px solid var(--bd);background:transparent;color:var(--ink);font-weight:700;font-size:15.5px;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.btn:hover{background:var(--sub);border-color:var(--mu)}
+.btn.pri{background:var(--lime);border-color:var(--lime);color:#0A1119}
+.btn.pri:hover{background:var(--lime-dk);border-color:var(--lime-dk)}
+.btn.amb{border-color:#7A5A1B;color:var(--amber)}
+.btn.amb:hover{background:#2A2112;border-color:var(--amber)}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+
+.outage{background:#1E1810;border:1px solid #6D5120;border-radius:20px;padding:20px 24px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center}
+.outage .oi{width:48px;height:48px;border-radius:14px;background:#33270F;color:var(--amber);display:flex;align-items:center;justify-content:center}
+.outage h2{font-size:18px;font-weight:600;color:#FFE3AE}
+.outage p{margin:6px 0 0;color:#DCC9A5;font-size:15.5px;max-width:70ch}
+.outage p b{color:#FFE3AE;font-weight:700}
+
+.due{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.amt{font-family:'Sora',sans-serif;font-weight:600;font-size:clamp(44px,4.4vw,58px);letter-spacing:-.04em;line-height:1}
+.amt small{font-size:.5em;letter-spacing:0;color:var(--mu);margin-right:2px;font-weight:500}
+.split{display:flex;height:12px;border-radius:99px;overflow:hidden;gap:3px;margin:24px 0 14px}
+.split i{display:block;height:100%}
+.split .e{background:var(--lime);width:65.6%}.split .g{background:var(--cyan);width:34.4%}
+.rows{margin:0;padding:0;list-style:none}
+.rows li{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--ln);font-size:15.5px}
+.rows li:first-child{border-top:0}
+.rows .k{display:flex;align-items:center;gap:10px;color:var(--ink)}
+.sw{width:12px;height:12px;border-radius:4px;flex:none}
+.rows b{font-weight:700}
+.rows .mu{color:var(--mu)}
+.up{color:var(--amber);font-weight:700}
+details.lines{margin-top:10px;border-top:1px solid var(--ln)}
+details.lines summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15px;color:var(--lime);cursor:pointer;list-style:none}
+details.lines summary::-webkit-details-marker{display:none}
+details.lines summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:4px}
+details.lines[open] summary::after{transform:rotate(-135deg)}
+details.lines h3{font-size:14px;font-weight:600;margin:14px 0 4px;color:var(--mu)}
+details.lines .rows li{font-size:14.5px;padding:8px 0}
+
+.state{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:32px;padding:0 14px;border-radius:99px;font-weight:700;font-size:14.5px;background:#33270F;color:var(--amber);border:1px solid #7A5A1B}
+.pill svg{width:16px;height:16px}
+.price{font-family:'Sora',sans-serif;font-size:clamp(26px,2.4vw,32px);font-weight:600;letter-spacing:-.03em}
+.price small{font-size:15px;color:var(--mu);font-family:'Hanken Grotesk',sans-serif;font-weight:500;letter-spacing:0}
+.clock{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin-top:26px;position:relative}
+.clock i{display:block;height:34px;border-radius:5px;background:#3A6E86}
+.clock i.pk{background:var(--amber)}
+.clock i.now{box-shadow:0 0 0 2px var(--pn),0 0 0 4px var(--ink)}
+.ticks{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--mu)}
+.key{display:flex;gap:18px;flex-wrap:wrap;margin-top:14px;font-size:14px;color:var(--mu)}
+.key span{display:flex;align-items:center;gap:8px}
+.tip{margin:18px 0 0;color:var(--mu);font-size:15px;max-width:60ch}
+.tip b{color:var(--ink)}
+
+.chartbox{position:relative}
+.legend{display:flex;gap:22px;flex-wrap:wrap;font-size:14.5px;color:var(--mu);margin-bottom:12px}
+.legend span{display:flex;align-items:center;gap:9px}
+.legend .bar{width:12px;height:12px;border-radius:3px;background:var(--lime)}
+.legend .ln{width:20px;height:3px;background:var(--amber);border-radius:2px}
+#chart{display:block;width:100%;outline-offset:6px}
+#chart text{fill:var(--mu);font-size:12.5px;font-family:'Hanken Grotesk',sans-serif}
+#chart .bar{fill:var(--lime)}
+#chart .bar.sel{fill:#F3FFB5}
+#chart .gl{stroke:var(--ln);stroke-width:1}
+#chart .prev{fill:none;stroke:var(--amber);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+@media (prefers-reduced-motion:no-preference){
+ #chart .bar{transform-box:fill-box;transform-origin:50% 100%;animation:grow .7s cubic-bezier(.16,1,.3,1) backwards}
+ @keyframes grow{from{transform:scaleY(0)}}
+}
+.read{margin:14px 0 0;font-size:15.5px;min-height:24px}
+.read b{font-weight:700}
+.read .up{white-space:nowrap}
+.hint{font-size:13.5px;color:var(--mu);margin:6px 0 0}
+
+.sw-row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid var(--ln)}
+.sw-row:first-of-type{border-top:0;padding-top:0}
+.sw-row h3{font-size:16px;font-weight:600}
+.sw-row p{margin:4px 0 0;color:var(--mu);font-size:14.5px;max-width:42ch}
+.tog{width:56px;height:44px;border:0;background:none;padding:0;display:flex;align-items:center;justify-content:center;flex:none}
+.tog span{width:52px;height:30px;border-radius:99px;background:var(--sub);border:1.5px solid var(--bd);position:relative;display:block}
+.tog span::after{content:"";position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:var(--mu)}
+.mt{display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;align-items:center}
+.mt .mi{width:44px;height:44px;border-radius:12px;background:var(--sub);display:flex;align-items:center;justify-content:center}
+.ok{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;color:var(--lime)}
+.ok::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.mrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--ln)}
+.mrow:first-of-type{border-top:0;padding-top:0}
+.mrow b{display:block;font-weight:600}
+.mrow span.d{color:var(--mu);font-size:14px}
+.mrow .mi{width:44px;height:44px;border-radius:12px;background:var(--sub);display:flex;align-items:center;justify-content:center;color:var(--lime)}
+.mrow .mi.g{color:var(--cyan)}
+.nxt{margin:6px 0 0;color:var(--mu);font-size:14.5px;border-top:1px solid var(--ln);padding-top:14px}
+.nxt b{color:var(--ink)}
+
+#help{box-shadow:0 18px 40px rgba(0,0,0,.35)}
+#help #chat{min-height:230px;max-height:min(440px,52vh)}
+.k-msg{font-size:15px}
+.k-chip{min-height:44px;font-size:14px}
+.k-btn,.k-link,.k-popbtn{min-height:44px}
+.k-popbtn{width:44px;height:44px}
+.pt{margin-top:28px}
+footer{padding:36px 0 96px;color:var(--mu);font-size:13.5px;line-height:1.6;max-width:80ch}
+
+@media (max-width:1180px){
+ .board{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"outage outage" "bill rate" "assistant assistant" "usage usage" "pay meter"}
+ .b-asst{position:static}
+ nav.m{display:none}
+}
+@media (max-width:760px){
+ .wrap{padding:0 16px}
+ .intro{padding:22px 0 16px}
+ .board{grid-template-columns:minmax(0,1fr);gap:14px;grid-template-areas:"outage" "bill" "rate" "assistant" "usage" "pay" "meter"}
+ .pan{padding:20px;border-radius:18px}
+ .outage{grid-template-columns:auto minmax(0,1fr);padding:18px;gap:14px;border-radius:18px}
+ .outage .btns{grid-column:1/3}
+ .outage .btns .btn{flex:1}
+ .hd{gap:8px;min-height:60px}
+ .ib .nm{display:none}
+ .due .btn{width:100%}
+ .tog{width:60px}
+ .mrow{grid-template-columns:44px minmax(0,1fr)}
+ .mrow .ok{grid-column:2}
+ .clock i{height:30px}
+ #help #chat{max-height:46vh}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="top"><div class="wrap hd">
+  <a class="logo" href="#top"><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 2 5 13.5h6L10 22l9-12h-6z"/></svg></i>brightgrid</a>
+  <nav class="m" aria-label="Main"><a href="#top" aria-current="page">My energy</a><a href="#usage">Usage</a><a href="#bill">Billing</a><a href="#top" data-stub="Outages">Outages</a><a href="#top" data-stub="Move">Move</a><a href="#help">Help</a></nav>
+  <div class="hd-r">
+    <button class="ib" type="button" data-stub="Notifications" aria-label="Notifications"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/></svg></button>
+    <button class="ib" type="button" data-stub="Account"><span class="av" aria-hidden="true">DR</span><span class="nm">Daniel Reyes</span></button>
+  </div>
+</div></header>
+
+<main class="wrap" id="top">
+  <div class="intro">
+    <div>
+      <h1>Good evening, Daniel</h1>
+      <p>218 Marlow Street, Unit 4B, Riverton · Account 4471-2093-08</p>
+    </div>
+    <div class="when">Thursday, December 10, 2026 · 6:30 pm</div>
+  </div>
+
+  <div class="board">
+    <section class="outage b-outage" aria-labelledby="out-h">
+      <div class="oi" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3 2.500 20h19zM12 10v4.500M12 17.500v.01"/></svg></div>
+      <div>
+        <h2 id="out-h">Outage nearby in Alder Hill</h2>
+        <p>212 customers are without power after a damaged transformer. A crew is on site and expects to restore power by <b>9:30 pm tonight</b>. Your address is not affected.</p>
+      </div>
+      <div class="btns"><button class="btn amb" type="button" data-stub="Outage map">Outage map</button><button class="btn amb" type="button" data-stub="Report an outage">Report an outage</button></div>
+    </section>
+
+    <section class="pan b-bill" id="bill" aria-labelledby="bill-h">
+      <div class="ph"><div><h2 id="bill-h">Bill due Saturday, Dec 19</h2><div class="sm">Statement Dec 3 · usage Nov 3 to Dec 2</div></div></div>
+      <div class="due">
+        <div class="amt" aria-label="176 dollars and 96 cents"><small>$</small>176.96</div>
+        <button class="btn pri" type="button" data-stub="Payments">Pay now</button>
+      </div>
+      <div class="split" role="img" aria-label="Electricity is $116.11 and gas is $60.85 of the bill"><i class="e"></i><i class="g"></i></div>
+      <ul class="rows">
+        <li><span class="k"><span class="sw" style="background:var(--lime)"></span>Electricity, 640 kWh</span><b>$116.11</b></li>
+        <li><span class="k"><span class="sw" style="background:var(--cyan)"></span>Gas, 38 therms</span><b>$60.85</b></li>
+        <li><span class="k mu">Last bill, paid Nov 18</span><span class="mu">$149.38</span></li>
+        <li><span class="k mu">Change from last bill</span><span class="up">+$27.58</span></li>
+      </ul>
+      <details class="lines">
+        <summary>See every line</summary>
+        <h3>Electricity</h3>
+        <ul class="rows">
+          <li><span>Peak energy, 118 kWh at $0.176</span><b>$20.77</b></li>
+          <li><span>Off-peak energy, 522 kWh at $0.092</span><b>$48.02</b></li>
+          <li><span>Basic service charge</span><b>$11.50</b></li>
+          <li><span>Delivery, 640 kWh at $0.0392</span><b>$25.09</b></li>
+          <li><span>Clean energy surcharge</span><b>$4.16</b></li>
+          <li><span>Utility tax, 6%</span><b>$6.57</b></li>
+        </ul>
+        <h3>Gas</h3>
+        <ul class="rows">
+          <li><span>Supply, 38 therms at $0.842</span><b>$32.00</b></li>
+          <li><span>Basic service charge</span><b>$9.75</b></li>
+          <li><span>Delivery, 38 therms at $0.412</span><b>$15.66</b></li>
+          <li><span>Utility tax, 6%</span><b>$3.44</b></li>
+        </ul>
+      </details>
+    </section>
+
+    <section class="pan b-rate" aria-labelledby="rate-h">
+      <div class="ph"><div><h2 id="rate-h">Rate window</h2><div class="sm">Evening Saver plan · weekdays</div></div></div>
+      <div class="state"><span class="pill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 2 5 13.500h6L10 22l9-12h-6z"/></svg>Peak now</span><span class="price">$0.176<small> per kWh until 9:00 pm</small></span></div>
+      <div class="clock" role="img" aria-label="Weekday rate by hour. Peak from 4 pm to 9 pm at $0.176. Off-peak all other hours at $0.092. It is 6:30 pm, in the peak window."></div>
+      <div class="ticks" aria-hidden="true"><span>12 am</span><span>6 am</span><span>12 pm</span><span>6 pm</span><span>12 am</span></div>
+      <div class="key"><span><span class="sw" style="background:var(--amber)"></span>Peak $0.176</span><span><span class="sw" style="background:#3A6E86"></span>Off-peak $0.092</span></div>
+      <p class="tip">Run the dryer after 9 pm and a 1.5 kWh load costs <b>$0.13 less</b>. Weekends and holidays are all off-peak.</p>
+    </section>
+
+    <aside class="b-asst" aria-label="Volt assistant"><div id="assistant-slot"></div></aside>
+
+    <section class="pan b-usage" id="usage" aria-labelledby="use-h">
+      <div class="ph"><div><h2 id="use-h">Daily electricity use</h2><div class="sm">Nov 3 to Dec 2 · 640 kWh, up 100 kWh (18.5%) on the period before</div></div></div>
+      <div class="legend"><span><i class="bar" style="display:block"></i>This period, 640 kWh</span><span><i class="ln" style="display:block"></i>Oct 4 to Nov 2, 540 kWh</span></div>
+      <div class="chartbox"><svg id="chart" tabindex="0" role="img" aria-label="Bar chart of daily kilowatt hours from Nov 3 to Dec 2 compared with the previous period. Use left and right arrow keys to read each day."></svg></div>
+      <p class="read" id="read" aria-live="polite"></p>
+      <p class="hint">Hover, tap or use the arrow keys on the chart to read a day.</p>
+    </section>
+
+    <section class="pan b-pay" aria-labelledby="pay-h">
+      <div class="ph"><div><h2 id="pay-h">Ways to pay</h2><div class="sm">Paperless billing is on</div></div></div>
+      <div class="sw-row"><div><h3>Autopay</h3><p>Off. Pay the full balance from your bank on each due date.</p></div><button class="tog" type="button" role="switch" aria-checked="false" aria-label="Autopay" data-stub="Autopay"><span></span></button></div>
+      <div class="sw-row"><div><h3>Payment plan</h3><p>Split $176.96 into 3 payments of $58.99, or 4 of $44.24. No fee.</p></div><button class="btn" type="button" data-stub="Payment plans">Choose a plan</button></div>
+    </section>
+
+    <section class="pan b-meter" aria-labelledby="mt-h">
+      <div class="ph"><div><h2 id="mt-h">Your meters</h2><div class="sm">Last read today, 6:15 pm</div></div></div>
+      <div class="mrow"><span class="mi" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M13.500 2 5 13.500h6L10 22l9-12h-6z"/></svg></span><div><b>Electric smart meter</b><span class="d">EM-77204</span></div><span class="ok">Communicating</span></div>
+      <div class="mrow"><span class="mi g" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M12 3c1 3.500 5 5.500 5 10a5 5 0 0 1-10 0c0-2 1-3.500 2-4.500 0 2 1 3 2 3 1-2 1-5-1-8.500z"/></svg></span><div><b>Gas smart module</b><span class="d">GM-30918</span></div><span class="ok">Communicating</span></div>
+      <p class="nxt">Next scheduled read <b>Jan 4</b></p>
+    </section>
+  </div>
+
+  <div class="pt"><div id="presenter-slot"></div></div>
+  <footer>Brightgrid Energy is a fictional utility used for an Arize AX observability demo. All names, accounts, bills, outages and rates are synthetic.</footer>
+</main>
+</div>
+
+<script>
+(function(){
+ // rate-window strip: 24 hourly cells, peak 16 to 20, now = 18
+ var c=document.querySelector('.clock');
+ for(var h=0;h<24;h++){var i=document.createElement('i');if(h>=16&&h<21)i.className='pk';if(h===18)i.className+=' now';c.appendChild(i);}
+
+ var cur=[20.6,18.6,24.3,17.7,23.0,21.0,17.6,22.6,17.3,21.8,17.7,17.9,21.7,26.2,18.3,19.4,24.0,27.6,23.4,21.4,27.9,17.4,26.6,20.2,18.5,18.2,20.4,26.1,18.9,23.7];
+ var prev=[19.5,17.0,18.6,14.2,14.2,15.5,19.8,17.5,16.5,19.0,17.8,16.4,20.9,20.0,15.9,18.9,18.4,21.6,20.3,16.3,22.6,14.7,17.5,20.5,15.0,18.1,14.0,19.7,20.6,19.0];
+ var MON=['Nov','Dec'],DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+ function lab(i){var d=new Date(2026,10,3+i);return DOW[d.getDay()]+' '+MON[d.getMonth()-10]+' '+d.getDate();}
+ var svg=document.getElementById('chart'),read=document.getElementById('read'),sel=-1,geo=null;
+ function show(i){
+  sel=i;var diff=cur[i]-prev[i];
+  read.innerHTML='<b>'+lab(i)+':</b> '+cur[i].toFixed(1)+' kWh <span style="color:var(--mu)">vs '+prev[i].toFixed(1)+' on the same day last period</span> <span class="up">'+(diff>=0?'+':'')+diff.toFixed(1)+'</span>';
+  svg.querySelectorAll('.bar').forEach(function(b,k){b.classList.toggle('sel',k===i);});
+ }
+ function draw(){
+  var w=Math.max(280,Math.floor(svg.parentNode.clientWidth)),h=w<520?200:260,L=34,B=26,T=8,R=4,pw=w-L-R,ph=h-B-T,max=30,n=cur.length,step=pw/n,bw=Math.max(5,step*.66);
+  var y=function(v){return T+ph-(v/max)*ph;},NS='http://www.w3.org/2000/svg',o='';
+  svg.setAttribute('viewBox','0 0 '+w+' '+h);svg.setAttribute('height',h);
+  [0,10,20,30].forEach(function(g){o+='<line class="gl" x1="'+L+'" x2="'+(w-R)+'" y1="'+y(g)+'" y2="'+y(g)+'"/><text x="'+(L-8)+'" y="'+(y(g)+4)+'" text-anchor="end">'+g+'</text>';});
+  cur.forEach(function(v,i){var x=L+i*step+(step-bw)/2;o+='<rect class="bar" data-i="'+i+'" x="'+x.toFixed(1)+'" y="'+y(v).toFixed(1)+'" width="'+bw.toFixed(1)+'" height="'+(T+ph-y(v)).toFixed(1)+'" rx="2" style="animation-delay:'+(i*14)+'ms"/>';});
+  o+='<polyline class="prev" points="'+prev.map(function(v,i){return (L+i*step+step/2).toFixed(1)+','+y(v).toFixed(1);}).join(' ')+'"/>';
+  [[0,'Nov 3'],[7,'Nov 10'],[14,'Nov 17'],[21,'Nov 24'],[28,'Dec 1']].forEach(function(t){var x=L+t[0]*step+step/2;o+='<text x="'+x.toFixed(1)+'" y="'+(h-6)+'" text-anchor="'+(t[0]===0?'start':t[0]===28?'end':'middle')+'">'+t[1]+'</text>';});
+  svg.innerHTML=o;geo={L:L,step:step};show(sel<0?20:sel);
+ }
+ function at(e){var r=svg.getBoundingClientRect(),i=Math.floor((e.clientX-r.left-geo.L)/geo.step);if(i>=0&&i<cur.length)show(i);}
+ svg.addEventListener('pointermove',at);svg.addEventListener('pointerdown',at);
+ svg.addEventListener('keydown',function(e){var d={ArrowLeft:-1,ArrowRight:1,Home:-99,End:99}[e.key];if(d){show(Math.max(0,Math.min(cur.length-1,sel+d)));e.preventDefault();}});
+ draw();var t;addEventListener('resize',function(){clearTimeout(t);t=setTimeout(draw,120);});
+})();
+</script>
+<script src="/core/kit.js"></script>
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank of Dan — Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111633;--mu:#575E7D;--ln:#E2E5F0;--bg:#F6F7FC;--ac:#0F7A4F;--pn:#FFFFFF;--pr:#3B3FCC;--pr-dk:#2F33A8;--onpr:#FFFFFF;--sub:#ECEEFA;--sub2:#E9EBF8;--bd:#CDD1E6;--ts:#3A4062;--th:#FAFAFE;--ln2:#ECEEF6;--track:#E6E8F3;--r:12px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:14.5px;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;display:flex;min-height:100vh}
+button,summary{font-family:inherit;cursor:pointer}
+button:disabled{opacity:.6;cursor:not-allowed}
+:focus-visible{outline:3px solid #8E91E8;outline-offset:2px;border-radius:8px}
+::selection{background:#D5D7F7}
+h1,h2{margin:0}
+svg.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* sidebar */
+.sb{width:248px;flex:none;background:var(--pn);border-right:1px solid var(--ln);padding:22px 14px;display:flex;flex-direction:column;gap:22px;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;padding:0 8px}
+.lg{width:30px;height:30px;border-radius:8px;background:var(--pr);color:var(--onpr);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;flex:none}
+.grp{display:flex;flex-direction:column;gap:2px}
+.gl{font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.6px;padding:0 10px 6px}
+.it{display:flex;align-items:center;gap:12px;padding:0 10px;height:40px;border-radius:8px;color:var(--ts);font-weight:600;font-size:14.5px;text-decoration:none;background:none;border:0;width:100%;text-align:left}
+.it:hover{background:var(--sub2);color:var(--ink)}
+.it.on{background:var(--sub);color:var(--ink)}
+.me{margin-top:auto;display:flex;gap:10px;align-items:center;padding:12px 10px 0;border-top:1px solid var(--ln)}
+.me .lg{border-radius:50%;width:34px;height:34px;font-size:13px}
+.me b{display:block}.me span{font-size:12.5px;color:var(--mu)}
+
+/* main */
+main{flex:1;min-width:0;padding:28px 36px 40px;display:flex;flex-direction:column;gap:22px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:24px;font-weight:700;letter-spacing:-.4px}
+#today{color:var(--mu);margin-top:3px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid var(--bd);background:var(--pn);color:var(--ink);font-weight:600;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap}
+.btn:hover:not(:disabled){background:var(--sub)}
+.btn.pri{background:var(--pr);color:var(--onpr);border-color:var(--pr)}.btn.pri:hover:not(:disabled){background:var(--pr-dk)}
+.btn.sec{background:var(--pn)}
+
+/* balance strip */
+.strip{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;background:var(--pn);border:1px solid var(--ln);border-radius:var(--r)}
+.cell{padding:20px 24px;border-left:1px solid var(--ln);min-width:0}.cell:first-child{border-left:0}
+.cl{font-size:13px;color:var(--mu);font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.cv{font-size:28px;font-weight:700;letter-spacing:-.8px;margin:8px 0 4px}
+.cs{font-size:13px;color:var(--mu)}
+.cell.tot .cv{font-size:36px}
+
+/* panels */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:22px;min-width:0}
+.panel{background:var(--pn);border:1px solid var(--ln);border-radius:var(--r)}
+.ph{padding:16px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--ln)}
+.ph h2{font-size:16px;font-weight:700}
+.linkbtn{background:none;border:0;color:var(--pr);font-weight:700;font-size:14px;min-height:36px;padding:0 6px;border-radius:8px}
+.linkbtn:hover{color:var(--pr-dk);text-decoration:underline}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;padding:10px 20px;background:var(--th);border-bottom:1px solid var(--ln)}
+td{padding:13px 20px;border-bottom:1px solid var(--ln2)}
+tr:last-child td{border-bottom:0}
+.r{text-align:right}.amt{font-weight:700;white-space:nowrap}.amt.in{color:var(--ac)}
+td.mu{color:var(--mu);font-size:13px;white-space:nowrap}
+.cat{background:var(--sub2);border-radius:6px;padding:3px 8px;font-size:12.5px;font-weight:600;color:var(--ts)}
+
+/* assistant */
+.assistant{display:flex;flex-direction:column;overflow:hidden}
+.assistant .ph{align-items:flex-start}
+.as-sub{font-size:13px;color:var(--mu);margin-top:2px}
+#chat{padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-height:150px;max-height:400px;overflow-y:auto}
+.msg{padding:11px 14px;border-radius:10px;font-size:14px;line-height:1.5;max-width:92%}
+.bot{align-self:flex-start;background:var(--sub)}
+.usr{align-self:flex-end;background:var(--pr);color:var(--onpr)}
+.sug{padding:14px 20px 18px;border-top:1px solid var(--ln)}
+.lab{font-size:12px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px}
+#chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:40px;border:1px solid var(--bd);border-radius:8px;padding:8px 12px;font-size:13px;font-weight:600;background:var(--pn);color:var(--ink);text-align:left;line-height:1.35}
+.chip:hover:not(:disabled){background:var(--sub);border-color:var(--pr)}
+.sug p{margin:14px 0 0;font-size:13px;color:var(--mu)}
+.dots{display:inline-flex;gap:4px;align-items:center;height:22px}
+.dots i{width:7px;height:7px;border-radius:50%;background:#7C82A3;display:block}
+@media (prefers-reduced-motion:no-preference){.dots i{animation:pulse 1.2s ease-in-out infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes pulse{0%,60%,100%{opacity:.35}30%{opacity:1}}.bar>div{transition:width .15s}}
+
+/* card + limits */
+.bar{height:6px;background:var(--track);border-radius:99px;overflow:hidden}
+.bar>div{height:100%;width:0;background:var(--pr);border-radius:99px}
+.kv{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-top:1px solid var(--ln2);color:var(--mu)}.kv b{color:var(--ink);font-weight:700}
+.lim{padding:18px 20px}
+.lim .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+
+/* pop-out assistant */
+.popbtn{width:36px;height:36px;border-radius:8px;border:1px solid var(--bd);background:var(--pn);color:var(--ink);display:flex;align-items:center;justify-content:center;flex:none}
+.popbtn:hover{background:var(--sub)}
+.popbtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#help.float{position:fixed;z-index:20;width:400px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);box-shadow:0 24px 60px rgba(17,22,51,.28),0 0 0 1px rgba(17,22,51,.06);overflow:auto}
+#help.float #chat{max-height:min(380px,calc(100vh - 380px));min-height:120px}
+#help.float .ph{cursor:grab;touch-action:none;user-select:none;position:sticky;top:0;background:var(--pn);z-index:1}
+#help.float.drag .ph{cursor:grabbing}
+#help.float .ph:focus-visible{outline:3px solid var(--pr);outline-offset:-3px}
+#help-ph{display:none;border:1.5px dashed var(--bd);border-radius:var(--r);padding:28px 22px;color:var(--mu);text-align:center}
+#help-ph.on{display:block}
+
+/* presenter tools */
+.tools{border:1.5px dashed var(--bd);border-radius:var(--r);background:transparent}
+.tools summary{min-height:48px;display:flex;align-items:center;gap:10px;padding:0 20px;font-size:14.5px;font-weight:700;color:var(--ts);list-style:none}
+.tools summary::-webkit-details-marker{display:none}
+.tools summary::after{content:"";width:8px;height:8px;margin-left:auto;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.tools[open] summary::after{transform:rotate(-135deg)}
+.tools .body{padding:4px 20px 20px;border-top:1.5px dashed var(--bd)}
+input[type=number]{width:112px;min-height:40px;border:1px solid var(--bd);border-radius:8px;padding:0 12px;font:inherit;font-size:14.5px;color:var(--ink);background:var(--pn)}
+.log{max-height:150px;overflow-y:auto;font-size:13px;color:var(--ts);display:flex;flex-direction:column;gap:6px}
+.log div{display:flex;gap:8px;align-items:baseline}.log .ok{color:var(--ac);font-weight:800;flex:none}
+.log .q{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;font-weight:600;padding:12px 18px;border-radius:8px;box-shadow:0 10px 30px rgba(17,22,51,.25);opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px);z-index:30}
+#toast.show{opacity:1}
+footer{font-size:13px;color:var(--mu);line-height:1.6}
+
+/* view switch: the phone preview is this same page in an iframe, so real media queries apply */
+.seg{display:flex;padding:3px;gap:2px;background:var(--sub);border-radius:10px;margin:0 4px}
+.seg button{flex:1;min-height:34px;border:0;border-radius:8px;background:none;color:var(--ts);font-weight:600;font-size:13.5px;display:flex;align-items:center;justify-content:center;gap:6px}
+.seg button[aria-pressed=true]{background:var(--pn);color:var(--ink);box-shadow:0 1px 3px rgba(17,22,51,.15)}
+#stage{display:none;flex:1;min-width:0;padding:24px 36px;align-items:center;justify-content:center;background:var(--bg)}
+.phone{width:414px;height:min(860px,calc(100vh - 48px));border-radius:48px;background:var(--ink);padding:12px;box-shadow:0 30px 70px rgba(17,22,51,.3)}
+.phone iframe{width:100%;height:100%;border:0;border-radius:37px;background:var(--bg);display:block}
+body.phone-mode main{display:none}
+body.phone-mode #stage{display:flex}
+body.embed .sb .vgrp{display:none}
+@media (max-width:900px){.sb .vgrp{display:none}body.phone-mode main{display:flex}body.phone-mode #stage{display:none}}
+
+@media (max-width:1180px){.cols{grid-template-columns:1fr}}
+@media (max-width:900px){
+  body{display:block}
+  .sb{position:fixed;left:10px;right:10px;bottom:10px;top:auto;width:auto;height:auto;flex-direction:row;padding:6px;gap:0;border:1px solid var(--ln);border-radius:14px;box-shadow:0 8px 28px rgba(17,22,51,.16);z-index:15}
+  .sb .brand,.sb .gl,.sb .me{display:none}
+  .sb .grp{flex-direction:row;flex:1;gap:0}.sb .grp+.grp{flex:none}
+  #nav{display:flex;flex:1}
+  .it{flex-direction:column;justify-content:center;gap:2px;height:52px;font-size:11.5px;padding:0 4px;text-align:center}
+  main{padding:20px 16px 110px}
+  .strip{grid-template-columns:1fr 1fr}
+  .cell:nth-child(3){border-left:0}.cell:nth-child(n+3){border-top:1px solid var(--ln)}
+  .popbtn{display:none}
+  .mob-brand{display:flex!important}
+}
+@media (max-width:640px){
+  .strip{grid-template-columns:1fr}.cell{border-left:0!important;border-top:1px solid var(--ln)}.cell:first-child{border-top:0}
+  .hc{display:none}th,td{padding-left:14px;padding-right:14px}
+  .cell.tot .cv{font-size:32px}
+  .chip{min-height:44px}
+  .btns{width:100%}.btns .btn{flex:1}
+}
+.mob-brand{display:none;align-items:center;gap:10px;font-weight:800;font-size:18px;margin-bottom:14px}
+</style>
+</head>
+<body>
+
+<aside class="sb">
+  <div class="brand"><div class="lg">B</div>Bank of Dan</div>
+  <nav id="nav" class="grp" aria-label="Main">
+    <div class="gl">Overview</div>
+    <a class="it on" href="#overview" aria-current="page"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4zM10 20v-6h4v6"/></svg>Home</a>
+    <a class="it" href="#accounts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 4l9 6M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18"/></svg>Accounts</a>
+    <a class="it" href="#cards"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h3"/></svg>Cards</a>
+    <button class="it" type="button" data-stub="Payments"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg>Payments</button>
+  </nav>
+  <div class="grp"><div class="gl">Support</div>
+    <a class="it" href="#help"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>Help</a>
+  </div>
+  <div class="grp vgrp"><div class="gl">Preview</div>
+    <div class="seg" role="group" aria-label="Preview size">
+      <button type="button" id="v-desk" aria-pressed="true"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Desktop</button>
+      <button type="button" id="v-mob" aria-pressed="false"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg>Mobile</button>
+    </div>
+  </div>
+  <div class="me"><div class="lg" aria-hidden="true">AM</div><div><b>Alex Morgan</b><span>Everyday Checking</span></div></div>
+</aside>
+
+<main id="overview">
+  <div class="mob-brand"><div class="lg">B</div>Bank of Dan</div>
+  <div class="top">
+    <div>
+      <h1 id="greeting">Welcome back, Alex</h1>
+      <div id="today"></div>
+    </div>
+    <div class="btns" role="group" aria-label="Quick actions">
+      <button class="btn" type="button" data-stub="Pay a bill"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>Pay a bill</button>
+      <button class="btn" type="button" data-stub="Send money"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>Send</button>
+      <button class="btn pri" type="button" data-stub="Add money"><svg class="ico" style="width:16px;height:16px" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add money</button>
+    </div>
+  </div>
+
+  <section id="accounts" class="strip" aria-label="Accounts">
+    <div class="cell tot"><div class="cl">Total balance</div><div class="cv">$15,321.75</div><div class="cs">Checking + savings, available</div></div>
+    <div class="cell"><div class="cl"><span>Everyday Checking</span><span>•••• 4410</span></div><div class="cv">$2,481.55</div><div class="cs">$50.00 pending · current $2,531.55</div></div>
+    <div class="cell"><div class="cl"><span>High-Yield Savings</span><span>•••• 7782</span></div><div class="cv">$12,840.20</div><div class="cs">4.10% APY · compounds daily</div></div>
+    <div id="loans" class="cell"><div class="cl"><span>Auto Loan</span><span>•••• 2291</span></div><div class="cv">$11,893.40</div><div class="cs">$412.67 due Dec 20 · autopay on</div></div>
+  </section>
+
+  <div class="cols">
+    <section class="panel" aria-labelledby="act-h">
+      <div class="ph"><h2 id="act-h">Recent activity</h2><button class="linkbtn" type="button" data-stub="Full activity history">View all</button></div>
+      <table>
+        <thead><tr><th scope="col">Date</th><th scope="col">Description</th><th scope="col" class="hc">Category</th><th scope="col" class="hc">Status</th><th scope="col" class="r">Amount</th></tr></thead>
+        <tbody id="txns"></tbody>
+      </table>
+    </section>
+
+    <div class="stack">
+      <div id="help-ph">Assistant is popped out. Drag its header to move it.</div>
+      <section id="help" class="panel assistant" aria-labelledby="as-h">
+        <div class="ph">
+          <div style="flex:1;min-width:0"><h2 id="as-h">Bank of Dan Assistant</h2><div class="as-sub">Ask about accounts, cards and payments</div></div>
+          <button id="clear" class="linkbtn" type="button" hidden>Clear</button>
+          <button id="pop" class="popbtn" type="button" aria-pressed="false" aria-label="Pop out assistant" title="Pop out"><svg id="pop-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-8 8M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4"/></svg></button>
+        </div>
+        <div id="chat" role="log" aria-live="polite" aria-label="Conversation with Bank of Dan Assistant" tabindex="0">
+          <div class="msg bot">Hi Alex, I'm your Bank of Dan assistant. Pick a question below, and I'll answer from your account details.</div>
+        </div>
+        <div class="sug">
+          <div class="lab" id="sq" style="margin-bottom:10px">Suggested questions</div>
+          <div id="chips" role="group" aria-labelledby="sq"></div>
+          <p>Prefer to talk to someone? Call <strong style="color:var(--ink)">1-800-555-0100</strong>.</p>
+        </div>
+      </section>
+
+      <section id="cards" class="panel" aria-labelledby="card-h">
+        <div class="ph"><h2 id="card-h">Card &amp; limits</h2><span class="cs">Debit •••• 4821 · Active</span></div>
+        <div class="lim">
+          <div class="row"><b>Dan Pay daily limit</b><span style="color:var(--mu)">$300 of $2,500 used</span></div>
+          <div class="bar" role="progressbar" aria-label="Dan Pay daily limit used" aria-valuemin="0" aria-valuemax="2500" aria-valuenow="300"><div style="width:12%"></div></div>
+          <div style="margin-top:16px">
+            <div class="kv"><span>ACH daily limit</span><b>$10,000</b></div>
+            <div class="kv"><span>Wire daily limit</span><b>$25,000</b></div>
+            <div class="kv"><span>International use</span><b>Off</b></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <details id="traffic" class="tools">
+    <summary>Presenter tools · Traffic simulator</summary>
+    <div class="body">
+      <p style="margin:16px 0 18px;color:var(--mu);line-height:1.5;max-width:60ch">Sends simulated customer requests through the assistant. Every request is traced to Arize.</p>
+      <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap">
+        <label style="display:flex;flex-direction:column;gap:6px"><span class="lab">Requests</span><input id="count" type="number" min="1" max="2000" value="200" aria-describedby="count-hint"></label>
+        <div style="display:flex;gap:8px" role="group" aria-label="Request presets">
+          <button class="btn sec preset" data-n="25" type="button">25</button><button class="btn sec preset" data-n="100" type="button">100</button><button class="btn sec preset" data-n="200" type="button">200</button>
+        </div>
+        <button id="start" class="btn pri" type="button">Generate traffic</button>
+        <button id="stop" class="btn sec" type="button" hidden>Stop</button>
+      </div>
+      <div id="count-hint" style="margin-top:8px;font-size:13px;color:var(--mu)">1 to 2,000 requests.</div>
+      <div style="margin-top:20px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:10px"><span id="prog-text" style="font-weight:700" role="status">Idle</span><span id="prog-num" style="color:var(--mu)">0 / 0</span></div>
+        <div class="bar" id="progbar" role="progressbar" aria-label="Traffic run progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="prog"></div></div>
+        <div class="kv" style="margin-top:12px"><span>HTTP 200 responses</span><b id="ok200">0</b></div>
+      </div>
+      <div id="log" class="log" style="margin-top:14px"></div>
+    </div>
+  </details>
+
+  <footer>Bank of Dan is a fictional institution used for an Arize AX observability demo. All names, balances and transactions are synthetic.</footer>
+</main>
+<div id="stage" aria-label="Mobile preview"><div class="phone"><iframe id="phone-frame" title="Bank of Dan mobile view" loading="lazy"></iframe></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="/core/currency.js"></script>
+<script src="/core/resize.js"></script>
+<script>
+const $ = (id) => document.getElementById(id);
+const post = (url, body) => fetch(url, {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)}).then(r => { if (!r.ok) throw new Error('http ' + r.status); return r.json(); });
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+// Greeting and date follow the clock
+const now = new Date(), hr = now.getHours();
+$('greeting').textContent = (hr < 12 ? 'Good morning' : hr < 18 ? 'Good afternoon' : 'Good evening') + ', Alex';
+$('today').textContent = now.toLocaleDateString('en-US', {weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'});
+
+// Toast for sections that are not part of this demo
+let toastTimer;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2600); }
+document.querySelectorAll('[data-stub]').forEach(b => b.addEventListener('click', () => toast(b.dataset.stub + ' isn\'t available in this demo.')));
+
+// Nav active state
+document.querySelectorAll('#nav a').forEach(a => a.addEventListener('click', () => {
+  document.querySelectorAll('#nav a').forEach(x => { x.classList.remove('on'); x.removeAttribute('aria-current'); });
+  a.classList.add('on'); a.setAttribute('aria-current', 'page');
+}));
+
+// Recent activity (matches the demo's synthetic transactions)
+const rows = [['Dec 8','Greenleaf Grocers','Groceries',-84.12],['Dec 7','Metro Transit','Transport',-32],['Dec 6','Payroll - Initech','Income',2150],
+  ['Dec 5','Saffron Kitchen','Dining',-46.8],['Dec 1','Maple Court Properties','Housing',-1850],['Nov 29','Summit Electronics','Shopping',-649.99],
+  ['Nov 28','Blue Door Cafe','Dining',-18.25],['Nov 22','Harbor Grill','Dining',-72.4]];
+const money = (n) => (n < 0 ? '-' : '+') + '$' + Math.abs(n).toLocaleString('en-US', {minimumFractionDigits: 2});
+$('txns').innerHTML = rows.map(([d, m, c, n]) =>
+  `<tr><td class="mu">${d}</td><td><b>${m}</b></td><td class="hc"><span class="cat">${c}</span></td><td class="mu hc">Posted</td>` +
+  `<td class="r amt${n > 0 ? ' in' : ''}">${money(n)}</td></tr>`).join('');
+
+// Assistant chat: every question is a real request that produces a trace
+const SESSION = 'session_ui_' + Math.random().toString(36).slice(2, 8);
+const chat = $('chat');
+const GREETING = 'Hi Alex, I\'m your Bank of Dan assistant. Pick a question below, and I\'ll answer from your account details.';
+const FRIENDLY_ERROR = 'Sorry, I couldn\'t get that answer just now. Please try again.';
+function bubble(cls, text) { const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text; chat.appendChild(d); chat.scrollTop = chat.scrollHeight; return d; }
+function typing() { const d = bubble('bot', ''); d.innerHTML = '<span class="dots" role="img" aria-label="Assistant is typing"><i></i><i></i><i></i></span>'; return d; }
+const FALLBACK = [[0, "What's my checking account balance right now?"], [10, 'When is my next auto loan payment due and how much is it?'], [6, "What's my daily limit for sending money to another person?"],
+  [7, 'What time is the cutoff for same-day wire transfers?'], [9, "I see a charge I don't recognize. How do I dispute it?"], [17, 'I lost my debit card. What should I do?']];
+const SUGGEST = [0, 10, 6, 7, 9, 17];  // indexes into the server's question bank
+function renderChips(list) {
+  $('chips').innerHTML = '';
+  list.forEach(([i, q]) => {
+    const b = document.createElement('button'); b.className = 'chip'; b.type = 'button'; b.dataset.q = q; b.textContent = Money.loc(q);
+    b.onclick = async () => {
+      b.disabled = true; chat.setAttribute('aria-busy', 'true'); bubble('usr', Money.loc(q)); const wait = typing();
+      try { const r = await post('/api/chat', {index: i, session_id: SESSION, currency: Money.code()}); wait.textContent = r.answer || FRIENDLY_ERROR; }
+      catch (e) { wait.textContent = FRIENDLY_ERROR; }
+      chat.removeAttribute('aria-busy'); chat.scrollTop = chat.scrollHeight; b.disabled = false; $('clear').hidden = false;
+    };
+    $('chips').appendChild(b);
+  });
+}
+Money.mount(document.body, true); Money.listeners.push(() => document.querySelectorAll('#chips .chip').forEach(c => { c.textContent = Money.loc(c.dataset.q); }));
+fetch('/api/questions').then(r => r.json()).then(qs => renderChips(SUGGEST.map(i => [i, qs[i].question]))).catch(() => renderChips(FALLBACK));
+$('clear').onclick = () => { chat.innerHTML = ''; bubble('bot', GREETING); $('clear').hidden = true; };
+
+// Presenter tools: the UI drives N requests, one trace each
+if (location.hash === '#traffic' || new URLSearchParams(location.search).has('presenter')) $('traffic').open = true;
+document.querySelectorAll('.preset').forEach(b => b.onclick = () => { $('count').value = b.dataset.n; });
+let stopRequested = false;
+$('stop').onclick = () => { stopRequested = true; $('stop').disabled = true; };
+function setProgress(sent, total) {
+  const pct = total ? Math.round(100 * sent / total) : 0;
+  $('prog').style.width = pct + '%'; $('progbar').setAttribute('aria-valuenow', pct); $('prog-num').textContent = `${sent} / ${total}`;
+}
+$('start').onclick = async () => {
+  const raw = parseInt($('count').value);
+  if (!(raw >= 1 && raw <= 2000)) { $('prog-text').textContent = 'Enter a number from 1 to 2,000.'; $('count').focus(); return; }
+  const count = raw;
+  stopRequested = false;
+  $('start').disabled = true; $('count').disabled = true; $('stop').hidden = false; $('stop').disabled = false;
+  document.querySelectorAll('.preset').forEach(b => b.disabled = true);
+  $('log').innerHTML = ''; $('ok200').textContent = '0'; setProgress(0, count);
+  $('prog-text').textContent = 'Sending requests…';
+  let ok = 0, sent = 0, total = count;
+  try {
+    const run = await post('/api/load/start', {count, currency: Money.code()});
+    let done = false;
+    while (!done && !stopRequested) {
+      const r = await post('/api/load/next', {run_id: run.run_id, n: 2});
+      r.items.forEach(it => {
+        if (it.status === 200) ok++;
+        const row = document.createElement('div');
+        row.innerHTML = `<span class="ok">200</span><span class="q">${esc(it.question)}</span>`;
+        $('log').prepend(row);
+      });
+      while ($('log').children.length > 40) $('log').lastChild.remove();
+      sent = r.sent; total = r.total; setProgress(sent, total); $('ok200').textContent = ok;
+      done = r.done;
+    }
+    $('prog-text').textContent = stopRequested && sent < total ? `Stopped at ${sent} of ${total}. Traces already sent stay in Arize.` : 'Complete. All traces sent to Arize.';
+  } catch (e) { $('prog-text').textContent = 'Couldn\'t reach the app server. Check that it is still running, then try again.'; }
+  $('start').disabled = false; $('count').disabled = false; $('stop').hidden = true;
+  document.querySelectorAll('.preset').forEach(b => b.disabled = false);
+};
+
+// pop-out + drag assistant
+(function(){
+  const box=document.getElementById('help'),ph=document.getElementById('help-ph'),btn=document.getElementById('pop'),hd=box.querySelector('.ph');
+  const ICON_OUT='M14 4h6v6M20 4l-8 8M18 14v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4',ICON_IN='M4 14h6v6M10 14l-7 7M20 10h-6V4M14 10l7-7';
+  let pos=JSON.parse(sessionStorage.getItem('bod_pop')||'null')||{x:null,y:80};
+  const clamp=()=>{const w=box.offsetWidth,h=Math.min(box.offsetHeight,innerHeight);pos.x=Math.max(8,Math.min(pos.x,innerWidth-w-8));pos.y=Math.max(8,Math.min(pos.y,innerHeight-Math.min(h,200)-8))};
+  const place=()=>{clamp();box.style.left=pos.x+'px';box.style.top=pos.y+'px'};
+  function set(on){
+    box.classList.toggle('float',on);ph.classList.toggle('on',on);btn.setAttribute('aria-pressed',on);
+    btn.setAttribute('aria-label',on?'Dock assistant':'Pop out assistant');btn.title=on?'Dock':'Pop out';
+    document.getElementById('pop-ico').firstElementChild.setAttribute('d',on?ICON_IN:ICON_OUT);
+    if(on){hd.tabIndex=0;hd.setAttribute('role','group');hd.setAttribute('aria-label','Assistant window. Drag to move, or focus and use arrow keys.');
+      if(pos.x==null)pos.x=innerWidth-box.offsetWidth-32;place()}
+    else{box.style.left=box.style.top='';hd.removeAttribute('tabindex');hd.removeAttribute('role');hd.removeAttribute('aria-label')}
+    sessionStorage.setItem('bod_float',on?'1':'');
+  }
+  btn.addEventListener('click',()=>set(!box.classList.contains('float')));
+  let sx,sy,ox,oy;
+  hd.addEventListener('pointerdown',e=>{if(!box.classList.contains('float')||e.target.closest('button'))return;
+    sx=e.clientX;sy=e.clientY;ox=pos.x;oy=pos.y;box.classList.add('drag');hd.setPointerCapture(e.pointerId);e.preventDefault()});
+  hd.addEventListener('pointermove',e=>{if(!box.classList.contains('drag'))return;pos.x=ox+e.clientX-sx;pos.y=oy+e.clientY-sy;place()});
+  const end=()=>{if(box.classList.contains('drag')){box.classList.remove('drag');sessionStorage.setItem('bod_pop',JSON.stringify(pos))}};
+  hd.addEventListener('pointerup',end);hd.addEventListener('pointercancel',end);
+  hd.addEventListener('keydown',e=>{if(!box.classList.contains('float')||e.target!==hd)return;
+    const d=e.shiftKey?60:15,m={ArrowLeft:[-d,0],ArrowRight:[d,0],ArrowUp:[0,-d],ArrowDown:[0,d]}[e.key];
+    if(m){pos.x+=m[0];pos.y+=m[1];place();sessionStorage.setItem('bod_pop',JSON.stringify(pos));e.preventDefault()}});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('float')&&box.contains(document.activeElement)){set(false);btn.focus()}});
+  addEventListener('resize',()=>{if(box.classList.contains('float')){if(innerWidth<=760)set(false);else place()}});
+  box.addEventListener('panel-moved',e=>{pos.x=e.detail.x;pos.y=e.detail.y;sessionStorage.setItem('bod_pop',JSON.stringify(pos))});
+  if(window.PanelResize)PanelResize.attach(box,{key:'bod_size'});
+  if(sessionStorage.getItem('bod_float')&&innerWidth>760)set(true);
+})();
+
+// desktop / mobile switch
+(function(){
+  const q=new URLSearchParams(location.search);
+  if(q.has('embed')){document.body.classList.add('embed');return}
+  const fr=$('phone-frame'),d=$('v-desk'),m=$('v-mob');
+  function view(mob){
+    document.body.classList.toggle('phone-mode',mob);d.setAttribute('aria-pressed',!mob);m.setAttribute('aria-pressed',mob);
+    if(mob&&!fr.getAttribute('src'))fr.src='/?embed=1';
+    sessionStorage.setItem('bod_view',mob?'mobile':'desktop');
+  }
+  d.onclick=()=>view(false);m.onclick=()=>view(true);
+  if(q.get('view')==='mobile'||sessionStorage.getItem('bod_view')==='mobile')view(true);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nimbus Mobile: My account</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/core/kit.css">
+<style>
+:root{--ink:#17102B;--mu:#595170;--bg:#FAF9FE;--pn:#FFFFFF;--soft:#F0ECFB;--ln:#E4DEF3;--bd:#CFC6E6;--vio:#5B21F5;--vio-dk:#4412C9;--mag:#C2117F;--night:#1A0B3D;--night2:#2A1560;--pink:#FF8AD2;--mint:#1F7A52;
+--k-ink:var(--ink);--k-mu:var(--mu);--k-ln:var(--ln);--k-pn:#fff;--k-sub:var(--soft);--k-bd:var(--bd);--k-pr:var(--vio);--k-pr-dk:var(--vio-dk);--k-onpr:#fff;--k-ac:var(--mint);--k-r:20px;--k-stage:#E4DEF3;--k-font-display:'Outfit',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Hanken Grotesk',system-ui,sans-serif;font-size:16px;line-height:1.45;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid var(--mag);outline-offset:3px;border-radius:12px}
+::selection{background:var(--pink);color:var(--night)}
+html{scrollbar-color:var(--bd) var(--bg)}
+h1,h2,h3{font-family:'Outfit',sans-serif;margin:0;letter-spacing:-.02em;text-wrap:balance}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+
+header.top{background:var(--pn);border-bottom:1px solid var(--ln);position:sticky;top:0;z-index:30}
+.hd{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font-family:'Outfit',sans-serif;font-weight:800;font-size:28px;letter-spacing:-.03em;text-decoration:none;color:var(--vio)}
+.logo svg{width:38px;height:38px}
+nav.m{display:flex;gap:4px}
+nav.m a{min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;text-decoration:none;font-weight:600;color:var(--mu)}
+nav.m a:hover{background:var(--soft);color:var(--ink)}
+nav.m a[aria-current]{background:var(--ink);color:#fff}
+.hd-r{margin-left:auto;display:flex;align-items:center;gap:8px}
+.ib{width:48px;height:48px;border-radius:50%;border:0;background:none;color:var(--ink);display:flex;align-items:center;justify-content:center;position:relative}
+.ib:hover{background:var(--soft)}
+.ib .pip{position:absolute;top:11px;right:12px;width:10px;height:10px;border-radius:50%;background:var(--mag);border:2px solid #fff}
+.me{height:48px;padding:0 16px 0 6px;border-radius:999px;border:2px solid var(--ln);background:var(--pn);display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink)}
+.me:hover{border-color:var(--vio)}
+.av{width:34px;height:34px;border-radius:50%;background:var(--mag);color:#fff;font-family:'Outfit',sans-serif;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.av.v{background:var(--vio)}
+
+.intro{padding:40px 0 24px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.intro h1{font-size:clamp(34px,4.6vw,60px);font-weight:800;line-height:1}
+.intro p{margin:12px 0 0;color:var(--mu);font-size:18px}
+.qa{display:flex;gap:10px;flex-wrap:wrap}
+.pillb{min-height:48px;padding:0 20px 0 16px;border-radius:999px;border:2px solid var(--ink);background:var(--pn);color:var(--ink);font-weight:700;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.pillb:hover{background:var(--ink);color:#fff}
+.pillb.hot{background:var(--mag);border-color:var(--mag);color:#fff}.pillb.hot:hover{background:#9D0D66;border-color:#9D0D66}
+
+.cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:start}
+.stack{display:flex;flex-direction:column;gap:24px}
+
+.plan{background:var(--vio);color:#fff;border-radius:36px;padding:36px 36px 32px;position:relative;overflow:hidden}
+.plan .top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start;flex-wrap:wrap}
+.plan h2{font-size:34px;font-weight:800;line-height:1.05}
+.plan .sub{margin:6px 0 0;color:#E3D9FF;font-size:16px}
+.badge{background:#fff;color:var(--vio-dk);font-weight:800;font-size:14px;padding:8px 16px;border-radius:999px;white-space:nowrap}
+.big{margin:32px 0 16px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.big strong{font-family:'Outfit',sans-serif;font-size:clamp(64px,8vw,104px);font-weight:800;line-height:.9;letter-spacing:-.04em}
+.big span{font-size:22px;font-weight:600;color:#E3D9FF}
+.meter{position:relative;height:36px;border-radius:999px;background:#3B0FA8;display:flex;overflow:hidden;padding:5px;gap:4px}
+.meter i{display:block;height:100%;border-radius:999px}
+.meter .c{background:#fff}.meter .m{background:var(--pink)}
+.scale{display:flex;justify-content:space-between;font-size:13.5px;color:#E3D9FF;margin-top:8px;font-weight:600}
+.legend{display:flex;gap:24px;flex-wrap:wrap;margin:20px 0 0;padding:0;list-style:none;font-weight:600}
+.legend li{display:flex;align-items:center;gap:10px}
+.legend .sw{width:16px;height:16px;border-radius:50%}
+.pace{margin:24px 0 0;padding:16px 18px;background:#4412C9;border-radius:20px;display:flex;gap:12px;align-items:flex-start;font-size:15.5px;line-height:1.45;color:#F0EAFF}
+.pace svg{margin-top:2px}
+.plan .facts{margin:20px 0 0;padding:0;list-style:none;display:flex;gap:8px 20px;flex-wrap:wrap;color:#E3D9FF;font-size:15px}
+.plan .facts li::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--pink);margin-right:8px;vertical-align:middle}
+.plan>*:not(.blob){position:relative}
+.blob{position:absolute;right:-70px;top:-70px;width:240px;height:240px;border-radius:50%;background:#6E3BFF;opacity:.55;pointer-events:none}
+
+.pan{background:var(--pn);border:2px solid var(--ln);border-radius:28px;padding:28px}
+.pan h2{font-size:24px;font-weight:700;margin-bottom:4px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}
+.ph a,.lnk{font-weight:700;color:var(--vio);min-height:44px;display:inline-flex;align-items:center;background:none;border:0;padding:0 4px;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+.lnk:hover,.ph a:hover{color:var(--mag)}
+.row{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid var(--ln)}
+.row:first-of-type{border-top:0}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-weight:700}
+.row .t span{color:var(--mu);font-size:14.5px}
+.row .amt{font-weight:700;white-space:nowrap}
+.row .amt.neg{color:var(--mint)}
+.tag{font-size:13px;font-weight:700;padding:4px 12px;border-radius:999px;background:var(--soft);color:var(--vio-dk);white-space:nowrap}
+.tag.ok{background:#DDF3E7;color:#14573A}.tag.off{background:#ECEAF1;color:#4E4864}
+.tot{display:flex;justify-content:space-between;align-items:baseline;border-top:2px solid var(--ink);margin-top:6px;padding-top:14px;font-weight:800;font-family:'Outfit',sans-serif;font-size:22px}
+.due{margin:16px 0 18px;color:var(--mu);font-size:15px}
+.due b{color:var(--ink)}
+.cta{min-height:52px;width:100%;border-radius:999px;border:0;background:var(--ink);color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;gap:8px}
+.cta:hover{background:var(--vio)}
+
+.dev{display:grid;grid-template-columns:96px 1fr;gap:20px;align-items:center}
+.phone{width:96px;height:150px;border-radius:24px;background:var(--night);padding:6px;position:relative}
+.phone b{display:block;height:100%;border-radius:19px;background:var(--vio)}
+.phone b::before{content:"";display:block;width:34px;height:6px;border-radius:3px;background:var(--night);margin:8px auto 0}
+.phone b::after{content:"";display:block;width:44px;height:44px;border-radius:50%;background:var(--pink);margin:34px auto 0}
+.inst{margin-top:14px}
+.steps{display:flex;gap:3px;margin:8px 0 6px}
+.steps i{flex:1;height:12px;border-radius:4px;background:var(--soft)}
+.steps i.p{background:var(--vio)}
+.steps i.h{background:var(--mag)}
+.inst small{color:var(--mu);font-size:14px}
+.dev .act{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+
+.pr .row{align-items:flex-start}
+.pr .ic{width:44px;height:44px;border-radius:14px;background:var(--soft);color:var(--vio);display:flex;align-items:center;justify-content:center;flex:none}
+.pr .row.gone .ic{background:#ECEAF1;color:#6B6483}
+.pr .row.gone .t b{color:var(--mu);text-decoration:line-through;text-decoration-thickness:1.5px}
+
+.travel{margin-top:48px;background:var(--night);color:#EDE7FF;border-radius:40px;padding:56px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;position:relative;overflow:hidden}
+.travel h2{font-size:clamp(34px,4.4vw,56px);font-weight:800;line-height:1;color:#fff}
+.travel p{margin:16px 0 0;font-size:18px;max-width:42ch;color:#CFC3F2}
+.rates{margin:28px 0 0;padding:0;list-style:none;display:flex;flex-direction:column}
+.rates li{display:flex;align-items:center;gap:14px;padding:14px 0;border-top:1px solid #4A2F8C}
+.rates li:first-child{border-top:0}
+.rates b{font-weight:700;color:#fff;flex:1}
+.rates span{color:#CFC3F2;font-size:15px;text-align:right}
+.rates .fl{width:40px;height:40px;border-radius:50%;background:var(--night2);display:flex;align-items:center;justify-content:center;color:var(--pink);flex:none}
+.travel .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.b{min-height:52px;padding:0 26px;border-radius:999px;border:0;font-weight:700;font-size:16px;display:inline-flex;align-items:center;gap:8px}
+.b.pk{background:var(--pink);color:var(--night)}.b.pk:hover{background:#fff}
+.b.gh{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #7A5CC4}.b.gh:hover{background:var(--night2)}
+.globe{width:100%;max-width:440px;justify-self:center}
+.globe svg{width:100%;height:auto;display:block}
+
+.pt{margin-top:48px}
+footer{padding:36px 0 120px;color:var(--mu);font-size:14px;line-height:1.6}
+
+@media (prefers-reduced-motion:no-preference){
+ .meter i{animation:grow .9s cubic-bezier(.16,1,.3,1) both}
+ @keyframes grow{from{transform:scaleX(.001);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
+ .pillb,.cta,.b,.me{transition:background .15s,color .15s,border-color .15s}
+}
+@media (max-width:1000px){
+ .cols{grid-template-columns:1fr}
+ .stack{display:contents}
+ #plan{order:1}#bill{order:2}#device{order:3}#lines{order:4}.pr{order:5}
+ nav.m{display:none}
+ .travel{grid-template-columns:1fr;padding:40px 32px}
+ .globe{max-width:320px;order:-1;justify-self:start}
+}
+@media (max-width:640px){
+ .wrap{padding:0 16px}
+ .hd{height:64px;gap:8px}.logo{font-size:24px}.logo svg{width:34px;height:34px}
+ .me span.n{display:none}.me{padding:0 6px}
+ .intro{padding:24px 0 16px}.intro p{font-size:16px}
+ .qa{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none;width:calc(100% + 32px)}
+ .qa::-webkit-scrollbar{display:none}.pillb{flex:none}
+ .plan{border-radius:28px;padding:26px 20px 24px}.plan h2{font-size:28px}
+ .big{margin:24px 0 14px}.big span{font-size:18px}
+ .meter{height:32px}
+ .pan{padding:22px 18px;border-radius:24px}
+ .dev{grid-template-columns:72px 1fr;gap:14px}.phone{width:72px;height:112px;border-radius:18px;padding:5px}.phone b{border-radius:14px}.phone b::after{width:30px;height:30px;margin-top:22px}.phone b::before{width:24px;margin-top:6px}
+ .travel{border-radius:28px;padding:32px 20px;margin-top:32px;gap:28px}
+ .rates span{font-size:14px;max-width:46%}
+ .b{flex:1;justify-content:center}
+ .row{gap:10px}
+ .tot{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="top"><div class="wrap hd">
+  <a class="logo" href="#top" aria-label="Nimbus Mobile home"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#5B21F5"/><path d="M12 27a5 5 0 0 1-.4-10A7 7 0 0 1 25 15.200 5.500 5.500 0 0 1 27 27z" fill="#fff"/><circle cx="29" cy="12" r="3" fill="#FF8AD2"/></svg>nimbus</a>
+  <nav class="m" aria-label="Main"><a href="#top" aria-current="page">Account</a><a href="#plan">Plan</a><a href="#bill">Bill</a><a href="#device">Devices</a><a href="#travel">Travel</a><a href="#help">Help</a></nav>
+  <div class="hd-r">
+    <button class="ib" type="button" data-stub="Notifications" aria-label="Notifications, 1 new"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg><span class="pip"></span></button>
+    <button class="me" type="button" data-stub="Profile"><span class="av" aria-hidden="true">CT</span><span class="n">Chris Tan</span></button>
+  </div>
+</div></header>
+
+<main class="wrap" id="top">
+  <section class="intro" aria-labelledby="hi">
+    <div>
+      <h1 id="hi"><span data-greeting>Hello</span>, Chris.</h1>
+      <p>Your cycle ends Dec 26. Today is <span data-today>today</span>.</p>
+    </div>
+    <div class="qa" role="group" aria-label="Quick actions">
+      <button class="pillb hot" type="button" data-stub="Pay bill"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 11h18"/></svg>Pay bill</button>
+      <button class="pillb" type="button" data-stub="Data Boost"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg>Add data</button>
+      <button class="pillb" type="button" data-stub="Change plan"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h12l-3-3M17 17H5l3 3"/></svg>Change plan</button>
+      <button class="pillb" type="button" data-stub="Add a line"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add a line</button>
+      <button class="pillb" type="button" data-stub="Transfer eSIM"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7zM10 12h5v5h-5z"/></svg>eSIM</button>
+    </div>
+  </section>
+
+  <div class="cols">
+    <div class="stack">
+      <section class="plan" id="plan" aria-labelledby="plan-h">
+        <span class="blob" aria-hidden="true"></span>
+        <div class="top">
+          <div><h2 id="plan-h">Family Share 50</h2><p class="sub">2 lines, $80.00 a month, 5G included</p></div>
+          <span class="badge">Autopay on</span>
+        </div>
+        <div class="big"><strong>24.6</strong><span>GB used of 50 GB shared</span></div>
+        <div class="meter" role="img" aria-label="24.6 of 50 gigabytes used: Chris 16.2, Mei 8.4">
+          <i class="c" style="width:32.4%"></i><i class="m" style="width:16.8%"></i>
+        </div>
+        <div class="scale" aria-hidden="true"><span>0</span><span>25 GB</span><span>50 GB</span></div>
+        <ul class="legend"><li><span class="sw" style="background:#fff"></span>Chris 16.2 GB</li><li><span class="sw" style="background:var(--pink)"></span>Mei 8.4 GB</li></ul>
+        <p class="pace"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg><span>16 days left. At about 1.76 GB a day you are on pace for 52.8 GB. After 50 GB speeds slow to 600 kbps, with no overage charges.</span></p>
+        <ul class="facts"><li>10 GB hotspot</li><li>Cycle resets Dec 27</li><li>No contract</li></ul>
+      </section>
+
+
+      <section class="pan pr" aria-labelledby="pr-h">
+        <div class="ph"><h2 id="pr-h">Promos</h2></div>
+        <div class="row"><span class="ic" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg></span><div class="t"><b>Autopay discount</b><span>$5 off per line each month</span></div><span class="tag ok">Active</span></div>
+        <div class="row"><span class="ic" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg></span><div class="t"><b>Holiday Data Boost</b><span>10 GB extra for one cycle. Claim by Dec 31</span></div><button class="lnk" type="button" data-stub="Claim">Claim</button></div>
+        <div class="row gone"><span class="ic" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="12" rx="3"/><path d="M12 7v12"/></svg></span><div class="t"><b>Fall Switch $200 credit</b><span>Ended Nov 30</span></div><span class="tag off">Expired</span></div>
+        <div class="row gone"><span class="ic" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/></svg></span><div class="t"><b>StreamBox, 3 months free</b><span>Ended Oct 31</span></div><span class="tag off">Expired</span></div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="pan" id="bill" aria-labelledby="bill-h">
+        <div class="ph"><h2 id="bill-h">December bill</h2><button class="lnk" type="button" data-stub="Bill history">History</button></div>
+        <div class="row"><div class="t"><b>Family Share 50, 2 lines</b></div><span class="amt">$80.00</span></div>
+        <div class="row"><div class="t"><b>Orbit X2 installment</b><span>14 of 24</span></div><span class="amt">$30.00</span></div>
+        <div class="row"><div class="t"><b>Autopay discount</b><span>2 lines</span></div><span class="amt neg">-$10.00</span></div>
+        <div class="row"><div class="t"><b>Data Boost 5 GB</b><span>One-time, Nov 30</span></div><span class="amt">$10.00</span></div>
+        <div class="row"><div class="t"><b>Taxes and fees</b></div><span class="amt">$9.80</span></div>
+        <div class="tot"><span>Total</span><span>$119.80</span></div>
+        <p class="due">Due <b>Dec 22</b>. Autopay charges your Visa ending 4421.</p>
+        <button class="cta" type="button" data-stub="Pay bill">Pay now</button>
+      </section>
+
+      <section class="pan" id="device" aria-labelledby="dev-h">
+        <div class="dev">
+          <div class="phone" aria-hidden="true"><b></b></div>
+          <div>
+            <h2 id="dev-h">Orbit X2 128 GB</h2>
+            <div class="inst"><b>$330.00 left</b>
+              <div class="steps" role="img" aria-label="13 of 24 installments paid"><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class="p"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <small>13 of 24 paid. Final payment Oct 22, 2027.</small></div>
+          </div>
+        </div>
+        <div class="dev" style="display:block"><div class="act">
+          <button class="pillb hot" type="button" data-stub="Upgrade">See upgrade offer</button>
+          <button class="pillb" type="button" data-stub="Pay off device">Pay off</button>
+        </div></div>
+      </section>
+
+
+      <section class="pan" id="lines" aria-labelledby="lines-h">
+        <div class="ph"><h2 id="lines-h">Lines</h2><button class="lnk" type="button" data-stub="Add a line">Add a line</button></div>
+        <div class="row"><span class="av" aria-hidden="true">CT</span><div class="t"><b>Chris Tan</b><span>(415) 555-0134 &middot; Orbit X2</span></div><span class="amt">16.2 GB</span></div>
+        <div class="row"><span class="av v" aria-hidden="true">MT</span><div class="t"><b>Mei Tan</b><span>(415) 555-0188 &middot; eSIM, own phone</span></div><span class="amt">8.4 GB</span></div>
+      </section>
+    </div>
+  </div>
+
+  <section class="travel" id="travel" aria-labelledby="tr-h">
+    <div>
+      <h2 id="tr-h">Taking Nimbus abroad?</h2>
+      <p>Canada and Mexico are included. Elsewhere, a day pass adds itself the first time you use your phone, and you only pay for days you use it.</p>
+      <ul class="rates">
+        <li><span class="fl" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg></span><b>Canada</b><span>Included, 10 GB a month at full speed</span></li>
+        <li><span class="fl" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="m5 12 4 4 10-10"/></svg></span><b>Mexico</b><span>Included, 10 GB a month at full speed</span></li>
+        <li><span class="fl" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4"/></svg></span><b>Japan</b><span>$12 per line per day</span></li>
+        <li><span class="fl" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h4"/></svg></span><b>Italy</b><span>$12 per line per day</span></li>
+      </ul>
+      <div class="btns"><button class="b pk" type="button" data-stub="Day pass">Add a day pass</button><button class="b gh" type="button" data-stub="Roaming rates">All countries</button></div>
+    </div>
+    <div class="globe" aria-hidden="true">
+      <svg viewBox="0 0 400 400"><circle cx="200" cy="200" r="170" fill="#2A1560"/><g fill="none" stroke="#5E3FB0" stroke-width="2"><ellipse cx="200" cy="200" rx="170" ry="70"/><ellipse cx="200" cy="200" rx="70" ry="170"/><path d="M30 200h340M200 30v340"/></g>
+      <path d="M70 130q50-60 120-30" fill="none" stroke="#FF8AD2" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
+      <path d="M190 100q90-40 140 60" fill="none" stroke="#FF8AD2" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
+      <g fill="#FF8AD2"><circle cx="70" cy="130" r="11"/><circle cx="190" cy="100" r="11"/><circle cx="330" cy="160" r="11"/></g>
+      <g fill="#fff"><circle cx="70" cy="130" r="4"/><circle cx="190" cy="100" r="4"/><circle cx="330" cy="160" r="4"/></g>
+      <rect x="250" y="262" width="108" height="46" rx="23" fill="#fff"/><text x="304" y="292" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="22" fill="#1A0B3D">$12/day</text></svg>
+    </div>
+  </section>
+
+  <div class="pt"><div id="presenter-slot"></div></div>
+  <footer>Nimbus Mobile is a fictional carrier used for an Arize AX observability demo. All names, numbers, plans and prices are synthetic.</footer>
+</main>
+</div>
+<div id="assistant-slot" data-mode="launcher" data-label="Ask Nim"></div>
+<script src="/core/kit.js"></script>
+</body>
+</html>

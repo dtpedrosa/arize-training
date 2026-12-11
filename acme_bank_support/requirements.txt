@@ -1,0 +1,7 @@
+# Trace export only (no eval logging), so the current arize-otel is fine.
+arize-otel
+opentelemetry-api
+opentelemetry-sdk
+openinference-semantic-conventions
+python-dotenv
+# `ax` CLI is installed separately (uv tool install arize-ax-cli) and used for dataset + prompt upload.
