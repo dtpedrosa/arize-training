@@ -25,7 +25,7 @@ No LLM keys are needed: the assistants are simulated and the traces are syntheti
 Needs macOS or Linux (Windows: use WSL) and Python 3.10+.
 
 ```bash
-git clone https://github.com/dtpedrosa/arize-demo-suite.git && cd arize-demo-suite
+git clone https://github.com/dtpedrosa/arize-training.git && cd arize-training
 make setup      # creates .venv, installs dependencies, creates .env, runs the doctor
 make hub        # open http://localhost:8090
 ```
